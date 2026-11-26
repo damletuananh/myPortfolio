@@ -262,6 +262,7 @@ export function PageCanvas() {
         antialias: true,
         powerPreference: "high-performance",
         precision: "mediump",
+        preserveDrawingBuffer: true,
       });
     } catch {
       return;
@@ -344,47 +345,46 @@ export function PageCanvas() {
       renderer.setScissorTest(true);
 
       for (const item of scenes) {
-        if (
-          item.uniforms.u_hasTexture.value < 0.5 ||
-          item.uniforms.u_time.value <= 0.001
-        ) {
-          continue;
-        }
-
-        const rect = item.element.getBoundingClientRect();
-        const w = rect.width;
-        const h = rect.height;
+        let rendered = false;
 
         if (
-          w <= 0 ||
-          h <= 0 ||
-          rect.bottom < -100 ||
-          rect.top > canvasHeight - 100 ||
-          rect.right < 0 ||
-          rect.left > vw
+          item.uniforms.u_hasTexture.value >= 0.5 &&
+          item.uniforms.u_time.value > 0.001
         ) {
-          continue;
+          const rect = item.element.getBoundingClientRect();
+          const w = rect.width;
+          const h = rect.height;
+
+          if (
+            w > 0 &&
+            h > 0 &&
+            rect.bottom >= -100 &&
+            rect.top <= canvasHeight - 100 &&
+            rect.right >= 0 &&
+            rect.left <= vw
+          ) {
+            const left = rect.left;
+            const bottom = canvasHeight - (rect.bottom + 100);
+
+            const scissorLeft = Math.max(0, left);
+            const scissorBottom = Math.max(0, bottom);
+            const scissorRight = Math.min(vw, left + w);
+            const scissorTop = Math.min(canvasHeight, bottom + h);
+            const scissorW = scissorRight - scissorLeft;
+            const scissorH = scissorTop - scissorBottom;
+
+            if (scissorW > 0 && scissorH > 0) {
+              item.uniforms.u_aspect.value.x = w / h;
+
+              renderer.setViewport(left, bottom, w, h);
+              renderer.setScissor(scissorLeft, scissorBottom, scissorW, scissorH);
+              renderer.render(item.scene, item.camera);
+              rendered = true;
+            }
+          }
         }
 
-        const left = rect.left;
-        const bottom = canvasHeight - (rect.bottom + 100);
-
-        const scissorLeft = Math.max(0, left);
-        const scissorBottom = Math.max(0, bottom);
-        const scissorRight = Math.min(vw, left + w);
-        const scissorTop = Math.min(canvasHeight, bottom + h);
-        const scissorW = scissorRight - scissorLeft;
-        const scissorH = scissorTop - scissorBottom;
-
-        if (scissorW <= 0 || scissorH <= 0) {
-          continue;
-        }
-
-        item.uniforms.u_aspect.value.x = w / h;
-
-        renderer.setViewport(left, bottom, w, h);
-        renderer.setScissor(scissorLeft, scissorBottom, scissorW, scissorH);
-        renderer.render(item.scene, item.camera);
+        item.element.classList.toggle("webgl-active", rendered);
       }
     };
 
@@ -747,7 +747,7 @@ export function PageCanvas() {
         videoBound = false;
         cleanupHover();
         gsap.killTweensOf(uniforms.u_time);
-        el.classList.remove("hide", "loaded");
+        el.classList.remove("hide", "loaded", "webgl-active");
 
         if (bgObserver) {
           bgObserver.disconnect();

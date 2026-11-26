@@ -371,6 +371,28 @@ footer .innerCanvas {
   background: transparent !important;
 }
 
+.innerCanvasFallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.innerCanvas.hide:not(.webgl-active) .innerCanvasFallback,
+.nextProjectBlock .innerCanvas:not(.webgl-active) .innerCanvasFallback,
+.mascotShowcaseBox .innerCanvas:not(.webgl-active) .innerCanvasFallback {
+  opacity: 1;
+}
+
+.innerCanvas.webgl-active .innerCanvasFallback {
+  opacity: 0;
+  transition: none;
+}
+
 .innerCanvas video {
   opacity: 0;
   pointer-events: none;
@@ -2895,6 +2917,27 @@ footer .copyFooter .right {
   margin-top: 1.5vw;
 }
 
+/* Home Mascot Showcase */
+.mascotShowcaseBox {
+  position: relative;
+  width: 13.5vw;
+  margin-bottom: 1.6vw;
+}
+
+.mascotShowcaseBox .mascotCardCanvas {
+  width: 100%;
+  height: 13.5vw !important;
+}
+
+.mascotShowcaseBox .drawTextContainer {
+  position: absolute;
+  right: -4.2vw;
+  top: 0.6vw;
+  width: 8.5vw;
+  z-index: 2;
+  pointer-events: none;
+}
+
 /* Item Intro Tags Grid (.style-1..6) */
 .itemIntro {
   margin-bottom: 1vw;
@@ -3290,6 +3333,20 @@ html:not(.touch) .titleWrapper a:hover .textTitle:before {
 
   .workFeaturedBlock .items .contentContainer.smaller .midNoteAction {
     margin-top: 2vw;
+  }
+
+  .mascotShowcaseBox {
+    width: 17vw;
+    margin-bottom: 2vw;
+  }
+
+  .mascotShowcaseBox .mascotCardCanvas {
+    height: 17vw !important;
+  }
+
+  .mascotShowcaseBox .drawTextContainer {
+    right: -4.5vw;
+    width: 10vw;
   }
 
   .workFeaturedBlock .itemIntro.style-1 .part,
@@ -5582,6 +5639,7 @@ form .submitField {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  column-gap: 1.5vw;
   margin-top: 2.5vw;
   opacity: 0;
   transform: translateY(14px);
@@ -5606,8 +5664,9 @@ form .submitField {
 }
 
 .projectHeaderBlock .projectInfo .info {
-  width: 72vw;
+  width: 70vw;
   display: flex;
+  column-gap: 1.25vw;
 }
 
 .projectHeaderBlock .projectInfo .info .infoItem {
@@ -5743,7 +5802,9 @@ form .submitField {
 }
 
 .projectImageTextBlock .mediaCol {
-  width: 63vw;
+  flex: 0 0 66.3%;
+  width: 66.3%;
+  min-width: 0;
 }
 
 .projectImageTextBlock .mediaCol .imageWrapper {
@@ -5766,7 +5827,9 @@ form .submitField {
 }
 
 .projectImageTextBlock .textCol {
-  width: 32vw;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
   padding: 0 4vw 0 6vw;
 }
 
@@ -5781,6 +5844,7 @@ form .submitField {
 
   .projectImageTextBlock .mediaCol,
   .projectImageTextBlock .textCol {
+    flex: 0 0 50%;
     width: 50%;
   }
 
@@ -5811,6 +5875,7 @@ form .submitField {
 
   .projectImageTextBlock .mediaCol,
   .projectImageTextBlock .textCol {
+    flex: none;
     width: 100%;
     padding: 0 !important;
   }
@@ -5833,18 +5898,22 @@ form .submitField {
   margin: 1vw 0 !important;
 }
 
+.project5050Block .cols {
+  display: flex;
+  align-items: stretch;
+  gap: 1vw;
+  width: 100%;
+}
+
 .project5050Block .cols .col {
-  display: inline-block;
-  vertical-align: top;
+  min-width: 0;
 }
 
-.project5050Block .cols .col:first-child {
-  width: 48vw;
-  padding-right: 1vw;
-}
-
+.project5050Block .cols .col:first-child,
 .project5050Block .cols .col:last-child {
-  width: 47vw;
+  flex: 1 1 0;
+  width: auto;
+  padding-right: 0;
 }
 
 .project5050Block .imageWrapper {
@@ -5868,14 +5937,16 @@ form .submitField {
   }
 
   .project5050Block .cols {
-    width: calc(100% + 2.963vw);
-    margin-left: -1.481vw;
+    gap: 2.963vw;
+    width: 100%;
+    margin-left: 0;
   }
 
   .project5050Block .cols .col:first-child,
   .project5050Block .cols .col:last-child {
-    width: calc(50% - 2.963vw);
-    margin: 0 1.481vw;
+    flex: 1 1 0;
+    width: auto;
+    margin: 0;
     padding-right: 0;
   }
 
@@ -5890,18 +5961,17 @@ form .submitField {
   }
 
   .project5050Block .cols {
-    width: calc(100% + 2.759vw);
-    margin-left: -1.379vw;
+    flex-direction: column;
+    gap: 2.759vw;
+    width: 100%;
+    margin-left: 0;
   }
 
   .project5050Block .cols .col:first-child,
   .project5050Block .cols .col:last-child {
-    width: calc(100% - 2.759vw);
-    margin: 0 1.379vw;
-  }
-
-  .project5050Block .cols .col:first-child {
-    margin-bottom: 2.759vw;
+    flex: none;
+    width: 100%;
+    margin: 0;
   }
 
   .project5050Block .imageWrapper {
@@ -6020,8 +6090,8 @@ form .submitField {
 }
 
 .projectAwardsBlock .cols .col:last-child {
-  width: 32vw;
-  flex: 0 0 32vw;
+  width: 40vw;
+  flex: 0 0 40vw;
 }
 
 .projectAwardsBlock .award {
@@ -6039,7 +6109,9 @@ form .submitField {
 }
 
 .projectAwardsBlock .awardCompanyWrap {
-  width: 12.5vw;
+  width: auto;
+  min-width: 11.5vw;
+  max-width: 16.5vw;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;

@@ -320,6 +320,17 @@ export function InnerCanvasBox({
         role={alt ? "img" : undefined}
         aria-label={alt}
       >
+        {imageSrc ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            className="innerCanvasFallback"
+            src={imageSrc}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+          />
+        ) : null}
         {children}
       </div>
     </div>

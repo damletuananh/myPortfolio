@@ -211,9 +211,9 @@ export const SITE_CONFIG: SiteConfig = {
   manifestoTitle: "[Craft & System Thinking]",
   manifestoBody:
     "Anyone can force a screen to render by Friday if they ignore the wreckage behind it. I am practicing the harder discipline: drawing clean boundaries before the first line is written, testing every AI assumption line by line, and leaving systems calm enough for the next engineer to inhabit.",
-  midNoteTitle: "[Built to Endure]",
+  midNoteTitle: "BeChoVang / Cún",
   midNoteBody:
-    "Quiet systems hold up under pressure—clear domain boundaries, strict verification, and interfaces that stay calm after shipping.",
+    "In Vietnamese, 'chó vàng' is a loyal village dog—patient, observant, and faithful through every rebuild (my GitHub handle @bechovang).",
   locationLabel: "Ho Chi Minh City",
   coordinates: "/ 10.7770° N // 106.6954° E",
   coordinateLines: ["/ 10.7770° N", "// 106.6954° E"],
@@ -283,6 +283,11 @@ export const ABOUT_BIRD_MEDIA: MediaAsset = PROFILE_PORTRAIT_MEDIA;
 
 export const ABOUT_MASCOT_MEDIA = PROFILE_PORTRAIT_MEDIA;
 
+export const MID_MASCOT_MEDIA: MediaAsset = {
+  imageSrc: "/media/mascot/mascot-mid.jpg",
+  alt: "Studio portrait of Cún (Chó Vàng), Tuan Anh's loyal yellow village dog mascot representing @bechovang",
+};
+
 export const FOOTER_BIRD_MEDIA: MediaAsset = {
   imageSrc: "/media/mascot/mascot-footer.jpg",
   alt: "Nocturnal view of Old Trafford under misty floodlights with a classic stitched leather football and crimson-and-white knit scarf by the touchline",
@@ -332,12 +337,14 @@ export const PROJECTS: ProjectItem[] = [
     title: "SmartRoute",
     titleLines: ["Smart", "Route"],
     client: "WebDev Adventure",
-    role: "3rd Place · National Track",
-    services: ["Next.js 15", "XGBoost Forecasting", "MapLibre GL", "TypeScript"],
-    tags: ["Next.js 15", "MapLibre GL", "XGBoost", "TypeScript"],
+    role: "Core Team Builder · 3rd Place National Track",
+    services: ["Next.js 15 & MapLibre GL", "XGBoost & FastAPI WS", "GraphHopper Routing", "TomTom GIS Telemetry"],
+    tags: ["Next.js 15", "MapLibre GL", "XGBoost", "FastAPI"],
     year: "2026",
     summary:
-      "Reading Ho Chi Minh City gridlock sixty minutes before junctions lock up—pairing 97.78% XGBoost forecasting (<2ms) across 9,841 road segments with a silky 60 FPS WebGL map.",
+      "Forecasting Ho Chi Minh City traffic +15/+30/+60 min across 9,841 segments at 97.78% XGBoost accuracy, rebuilt in 11/2026 as a live TomTom GIS command center.",
+    designCredit: "Built with Nguyen Ngoc Phuc & Than Nhat Huy · UIT WebDev Adventure",
+    liveUrl: "https://github.com/bechovang/webdev-vong-2",
     featured: true,
     layoutStyle: 1,
     primaryMedia: {
@@ -347,7 +354,7 @@ export const PROJECTS: ProjectItem[] = [
     secondaryMedia: {
       imageSrc: "/media/projects/project-01-detail.jpg",
       videoSrc: "/media/videos/project-01.webm",
-      alt: "Low-angle macro study of rain-slick nocturnal asphalt reflecting glowing amber vehicle lights in wet ripples, evoking SmartRoute weather-aware corridor forecasting",
+      alt: "Low-angle macro study of rain-slick nocturnal asphalt reflecting glowing amber vehicle lights in wet ripples, evoking SmartRoute corridor-level congestion forecasting",
     },
     delaySecondary: 0.35,
     caseStudyBlocks: [
@@ -359,27 +366,15 @@ export const PROJECTS: ProjectItem[] = [
           alt: "Nocturnal aerial panorama of sweeping amber highway arteries curving through an illuminated city grid, representing SmartRoute forecasting across 9,841 Ho Chi Minh City road segments",
         },
         caption:
-          "Anticipating bottlenecks (+15 / +30 / +60 min) across 9,841 Ho Chi Minh City corridors.",
+          "Forecasting Level of Service +15, +30, +60 minutes ahead across 9,841 Ho Chi Minh City corridors.",
       },
       {
         type: "text",
-        heading: "Seeing Gridlock Before Junctions Lock",
+        heading: "Seeing Gridlock Before It Arrives",
         paragraphs: [
-          "Ordinary maps only confess to a traffic jam after your wheels have already stopped turning. Built for the WebDev Adventure National Track (hosted by UIT – VNU-HCM, 05/2026), where our team won 3rd Place, SmartRoute shifts city navigation from rearview reaction to quiet foresight—predicting road density 15, 30, and 60 minutes ahead across 9,841 Ho Chi Minh City segments.",
-          "By fusing live TomTom corridor speeds with OpenWeather telemetry, the forecast reads early warning signs before sudden tropical rain or evening rush spillovers saturate arterial intersections.",
-        ],
-      },
-      {
-        type: "imageText",
-        media: {
-          imageSrc: "/media/projects/project-01-detail.jpg",
-          alt: "Rain-slick night pavement mirroring amber traffic reflections in crisp puddle ripples, illustrating SmartRoute viewport-bounded rendering and sub-2ms XGBoost inference",
-        },
-        align: "left",
-        heading: "97.78% XGBoost Meets 60 FPS WebGL",
-        paragraphs: [
-          "Flooding a browser with nearly ten thousand live-scored road geometries at once would choke memory and stutter every pan. To hold a fluid 60 FPS, the Next.js 15 TypeScript client streams only what enters the active MapLibre GL viewport.",
-          "Behind that crisp boundary, the XGBoost regressor delivers 97.78% prediction accuracy in under 2ms per inference—so scrubbing between +15, +30, and +60 minutes feels less like waiting on an API and more like turning a calibrated lens.",
+          "Ordinary navigation apps confess to a jam only after your wheels have stopped turning. Built for the WebDev Adventure National Track (UIT – VNU-HCM, 05/2026), SmartRoute asked a quieter question: what will Level of Service (LOS A–F) look like 15, 30, and 60 minutes from now—and which route, leaving when, will still be clear by then?",
+          "The data fought back first. Our historical Ho Chi Minh City dataset—33,441 observations recorded between 07/2020 and 04/2021—was missing max_velocity in 85.2% of rows, while free-flowing LOS A alone made up 39.7% of labels. A naive 8-feature baseline managed just 24.6% test accuracy.",
+          "Scale fought back next. One DOM marker per road felt fine for 40 Thu Duc streets, but a citywide SQLite graph of 84,000 OpenStreetMap segments and 577,000 nodes choked every frame—and TomTom's free tier caps live lookups at 2,500 calls a day.",
         ],
       },
       {
@@ -389,9 +384,60 @@ export const PROJECTS: ProjectItem[] = [
           alt: "Twilight river bridges traced by continuous long-exposure amber traffic light ribbons, framing SmartRoute corridor-level transit flow",
         },
         right: {
-          imageSrc: "/media/projects/project-01-detail.jpg",
-          alt: "Close-up of wet nocturnal asphalt glowing with amber taillight reflections during tropical rain, echoing live OpenWeather and corridor telemetry",
+          imageSrc: "/media/projects/smartroute-ablation-43.jpg",
+          alt: "SmartRoute ablation benchmark from IEEE report showing XGBoost accuracy jumping from 24.6% baseline to 97.78% across 23 engineered features",
         },
+      },
+      {
+        type: "imageText",
+        media: {
+          imageSrc: "/media/projects/project-01-detail.jpg",
+          alt: "Rain-slick night pavement mirroring amber traffic reflections in crisp puddle ripples, illustrating SmartRoute viewport-bounded rendering and sub-2ms XGBoost inference",
+        },
+        align: "left",
+        heading: "Feature Discipline Over Stack Hype",
+        paragraphs: [
+          "We kept only what we could verify. Missing speeds were imputed by street-type median, then 23 features—temporal rhythm, spatial context, six autoregressive lags, rolling statistics, and historical means—fed XGBoost on a strict temporal split: training through 31/03/2021, validation on 01–14/04, and testing from 15/04 onward.",
+          "A nine-endpoint Next.js 15 BFF fronts GraphHopper, Photon, TomTom, and a FastAPI XGBoost service that falls back to a heuristic where history is thin. MapLibre GL draws viewport-bounded segments as one WebGL layer; long routes sample 48, 120, or 240 segments by distance; departures are scored as duration × 0.6 + congestion × 0.25 + risk × 0.15; and 30-second, 90-second, and five-minute caches shield every upstream call.",
+        ],
+      },
+      {
+        type: "split5050",
+        left: {
+          imageSrc: "/media/projects/smartroute-features-43.jpg",
+          alt: "Top 15 feature importance chart highlighting imputed velocity, minute of day, night indicator, and lag_1 driving SmartRoute XGBoost predictions",
+        },
+        right: {
+          imageSrc: "/media/projects/smartroute-confusion-43.jpg",
+          alt: "Normalized confusion matrix for SmartRoute XGBoost Level of Service classification from LOS A to LOS F on the temporal test set",
+        },
+      },
+      {
+        type: "text",
+        heading: "Ablation Proof, Then a Live Rebuild",
+        paragraphs: [
+          "Five ablation runs told a clear story: rolling features alone lifted accuracy from 43.4% to 95.8%, and the full model reached 97.78% on the temporal test set (96.62% Macro F1). On 5,833 rows from segments it had never seen, XGBoost still held 98.67%, while a comparison LSTM collapsed to 60.19%.",
+          "All 9,841 trained corridors render at 60 FPS, and an eight-intent Vietnamese assistant on OpenRouter's Qwen can set routes, departure times, and map views directly from chat. The work earned 3rd Place on the National Track alongside an IEEE-format student paper.",
+          "In 11/2026, eight of my commits turned the companion webdev-traffic-AI repository into a unified Thu Duc GIS command center: React 19.3 and Leaflet over FastAPI WebSockets, TomTom live flow, incidents, and dynamic route navigation, a consolidated 15-minute scraper spending 960 calls a day, and 29 passing pytest unit tests.",
+        ],
+      },
+      {
+        type: "mobileShowcase",
+        darkSurface: true,
+        screens: [
+          {
+            imageSrc: "/media/projects/mobile-smartroute-a.jpg",
+            alt: "SmartRoute mobile research plate pairing the 23-feature ablation curve and feature-group accuracy gains",
+          },
+          {
+            imageSrc: "/media/projects/mobile-smartroute-b.jpg",
+            alt: "SmartRoute mobile corridor study pairing elevated Ho Chi Minh City traffic arteries with top feature importances",
+          },
+          {
+            imageSrc: "/media/projects/mobile-smartroute-c.jpg",
+            alt: "SmartRoute mobile evaluation plate showing raw vs normalized LOS A–F confusion matrices",
+          },
+        ],
       },
       {
         type: "awards",
@@ -413,12 +459,14 @@ export const PROJECTS: ProjectItem[] = [
     title: "SEAL Underrate",
     titleLines: ["SEAL", "Underrate"],
     client: "SEAL Hackathon",
-    role: "Ideation, System Architecture & Frontend Lead",
-    services: ["Next.js 16", "FastAPI", "Playwright", "Multi-Agent"],
-    tags: ["Next.js 16", "FastAPI", "Playwright", "Multi-Agent"],
-    year: "2025",
+    role: "Ideation, Architecture & Frontend Lead",
+    services: ["Playwright & Multi-Agent QA", "MQTT Self-Healing IIoT", "Next.js 16 & FastAPI", "PostgreSQL & SQLite WAL"],
+    tags: ["Next.js 16", "FastAPI", "Playwright", "MQTT IIoT"],
+    year: "2025–2026",
     summary:
-      "Opening a three-season Software Engineering Agile League (SEAL) streak at FPT University HCMC: Team UNDERATE's 3rd Place (Top 3 Finalist) Agile QA auditor (01–02/11/2025), followed by internal-doc RAG (11–12/04/2026) and WebSocket IoT factory safety agents (15–16/08/2026).",
+      "Three FPTU SEAL Hackathon seasons: Top 3 Agile QA with Playwright and Claude 3.5 agents, document-bound RAG, then safety-shielded MQTT self-healing IIoT agents.",
+    designCredit: "Team UNDERATE · Fall '25 Top 3 -> Spring '26 RAG -> Summer '26 Track C",
+    liveUrl: "https://github.com/bechovang/SEAL-Underrate",
     featured: true,
     layoutStyle: 2,
     primaryMedia: {
@@ -433,14 +481,59 @@ export const PROJECTS: ProjectItem[] = [
           alt: "Packed student atrium and judges watching presentations at the FPT University SEAL Hackathon",
         },
         caption:
-          "Three consecutive FPT University SEAL Hackathons moving from Agile QA to internal RAG and live IoT operations.",
+          "Three consecutive FPTU SEAL seasons—from Playwright multi-agent QA (11/2025) to safety-shielded MQTT self-healing factory agents (08/2026).",
       },
       {
         type: "text",
-        heading: "Three Seasons, One Relentless Year",
+        heading: "Three Seasons, Three Failure Modes",
         paragraphs: [
-          "Hosted by the Software Engineering Department and Student Affairs Office (CTSV) at FPT University HCMC across its three-semester-per-year calendar, the Software Engineering Agile League (SEAL) tests builders every Fall, Spring, and Summer. On 01–02/11/2025 (Fall 2025, \"AI Agents for Software Innovation\"), Team UNDERATE opened our three-season streak with SEAL Underrate—winning 3rd Place (Top 3 Finalist) in the Agile QA track while I led ideation, architecture, and the Next.js 16 frontend.",
-          "To cure LLM design audits of inventing CSS breaks from raw markup, Playwright captures exact 1920×1080, 768×1024, and 375×667 screenshots and DOM measurements first. Three parallel agents (OpenRouter / Claude 3.5 Sonnet) then cross-check visual proof against a RAG design rubric and write deterministic JSON payloads into PostgreSQL.",
+          "Hosted by FPT University HCMC's Software Engineering Department and Student Affairs Office (CTSV) across a three-semester calendar, SEAL asks student teams to resolve messy engineering failure modes inside 48 hours. Our team, UNDERATE, entered three consecutive seasons—Fall 2025, Spring 2026, and Summer 2026—and each brief exposed a different way software quietly breaks.",
+          "In Fall 2025 the pain was responsive QA. Checking every page across desktop, tablet, and phone by hand is slow, yet handing raw HTML to a language model invites phantom CSS bugs, because the model never sees rendered pixels or real performance metrics.",
+          "By Summer 2026 the stakes turned physical. Factory telemetry drifts past static thresholds, MQTT messages arrive out of order with conflicting timestamps, spoofed sensors masquerade as actuator faults, and operators drown in alerts—while an autonomous LLM publishing raw actuator commands could damage real machinery.",
+        ],
+      },
+      {
+        type: "split5050",
+        left: {
+          imageSrc: "/media/projects/project-02.jpg",
+          alt: "Team Underrate pitching on stage with Dam Le Tuan Anh presenting at the FPT University SEAL Hackathon",
+        },
+        right: {
+          imageSrc: "/media/projects/seal-twin-telemetry-43.jpg",
+          alt: "SEAL IIoT zero-backend browser digital twin capturing live 4 Hz sensor telemetry, Kalman filtering, and anomaly simulation",
+        },
+      },
+      {
+        type: "imageText",
+        media: {
+          imageSrc: "/media/projects/project-02-detail.jpg",
+          alt: "Teammates collaborating around a laptop during a SEAL Hackathon build sprint at FPT University",
+        },
+        align: "right",
+        heading: "Evidence First, Actuators Last",
+        paragraphs: [
+          "For Fall 2025 we built SEAL Underrate on Next.js 16, FastAPI, and PostgreSQL. Headless Playwright captures three viewports; Pillow LANCZOS shrinks each screenshot to sit beside trimmed HTML and Lighthouse metrics. A Code Analyst and a Vision Analyst then run in parallel before a temperature-zero Claude 3.5 Sonnet synthesizer returns strict, parse-guarded JSON.",
+          "After Spring 2026 narrowed our focus to RAG bounded strictly by verified company documents, Summer 2026's seal-iot watched six devices and ten signals over MQTT-over-WSS with QoS 1. Adaptive drift detectors and causal diagnosis isolate root causes, but only a deterministic SafetyShield and a single ActExecutor may publish commands—the LLM advises, never actuates.",
+        ],
+      },
+      {
+        type: "split5050",
+        left: {
+          imageSrc: "/media/projects/seal-twin-trace-43.jpg",
+          alt: "Multi-agent orchestration trace in seal-iot-demo auditing IoT observation, safety envelope checks, and verified workorder creation",
+        },
+        right: {
+          imageSrc: "/media/projects/seal-safety-ops-43.jpg",
+          alt: "SEAL SafetyShield HITL decision gate showing verified work order WO-1001 and learned runbook wiki memory",
+        },
+      },
+      {
+        type: "text",
+        heading: "Verified Outcomes Across Three Seasons",
+        paragraphs: [
+          "Fall 2025 opened with 3rd Place (Top 3 Finalist) in the Agile QA track on 01–02/11/2025. Summer 2026 shipped two complementary artifacts: the seal-iot engine, verified by 64 automated tests—five replaying real HAI 21.03 industrial attack telemetry, with benchmark labels quarantined away from detection—and seal-iot-demo, a zero-backend browser digital twin running drift detection, Kalman filtering, and what-if simulation at roughly 4 Hz.",
+          "Spring and Summer brought no stage trophies. Still, completing all three consecutive editions earned official organizer recognition at Summer 2026—a quieter reward that taught us persistence compounds faster than any single podium, and that each season's lessons only pay off when carried into the next.",
+          "Those habits—strict JSON schema boundaries, document-grounded retrieval, and safety-first state machines where AI may suggest but deterministic code always decides—are exactly what I later carried into ChiChan's mentorship and StorageHub's payment rules.",
         ],
       },
       {
@@ -459,19 +552,6 @@ export const PROJECTS: ProjectItem[] = [
             imageSrc: "/media/projects/mobile-01-c.jpg",
             alt: "Judge and speaker addressing competitors on stage during Summer 2026 SEAL Hackathon for AI-Driven Smart Operations",
           },
-        ],
-      },
-      {
-        type: "imageText",
-        media: {
-          imageSrc: "/media/projects/project-02-detail.jpg",
-          alt: "Teammates collaborating around a laptop during a SEAL Hackathon build sprint at FPT University",
-        },
-        align: "right",
-        heading: "From QA Podium to Internal RAG & Factory IoT",
-        paragraphs: [
-          "Fall's podium was only the opening chapter. On 11–12/04/2026 (Spring 2026, \"Mastering Domain-Specific AI RAG Systems\"), we built an internal employee AI chatbot strictly constrained to verified company documents via RAG—sharpening retrieval precision and zero-leakage guardrails. On 15–16/08/2026 (Summer 2026, \"AI-Driven Smart Operations: Turning Real-Time IoT Data into Intelligent Actions\"), we engineered factory equipment safety AI agents streaming real-time WebSocket telemetry (temperature, humidity, and smoke) to modulate IoT actuators before hazards escalated.",
-          "Though neither Spring nor Summer brought home a stage trophy, completing all three consecutive seasons was officially honored by the organizers at the Summer 2026 finale—and forged the RAG boundaries and agentic control that immediately crystallized in ChiChan.",
         ],
       },
       {
@@ -500,14 +580,15 @@ export const PROJECTS: ProjectItem[] = [
     titleLines: ["Trao Em", "Sac Ha"],
     client: "Bright Summer",
     role: "Interactive AI Builder & Volunteer",
-    services: ["Interactive AI", "STEM Outreach", "Community", "Education"],
-    tags: ["Interactive AI", "STEM Outreach", "Community", "Education"],
+    services: ["Live2D + Kokoro ONNX", "GPT-4o-mini Vision WS", "FastAPI & WebSockets", "Edge/Stage Resilience"],
+    tags: ["FastAPI", "WebSockets", "Live2D", "Multimodal AI"],
     year: "2026",
     summary:
-      "A three-phase charity summer outreach campaign (03/08/2026 – 12/08/2026) every Monday and Wednesday at Binh Tho Center in Thu Duc—culminating in a hands-on AI playroom where kids met technology through joy.",
+      "Dual-server AI gala games for Binh Tho children (08/2026): KOON, a Live2D riddle host with instant cached voice lines, and Tìm Nắng, a 2–6-team vision race.",
     featured: true,
     layoutStyle: 3,
     designCredit: "F-Code × SiTiGroup Volunteers · 26a Street 13, Thu Duc",
+    liveUrl: "https://github.com/bechovang/fcode-siti-AI",
     primaryMedia: {
       imageSrc: "/media/projects/project-03.jpg",
       alt: "Children smiling with colorful handmade paper flower crafts during Lưu Giữ Sắc Hạ at Binh Tho Center, Thu Duc",
@@ -520,15 +601,27 @@ export const PROJECTS: ProjectItem[] = [
           alt: "F-Code × SiTiGroup volunteers receiving the Recap Gala appreciation certificate at Binh Tho Center",
         },
         caption:
-          "Recap Gala — F-Code × SiTiGroup volunteers receiving the Lưu Giữ Sắc Hạ certificate at Binh Tho Center, 26a Street 13, Thu Duc (03–12/08/2026).",
+          "Gala recap at Binh Tho Center: F-Code × SiTiGroup volunteers beside autonomous Live2D and AI vision games.",
       },
       {
         type: "text",
-        heading: "Monday & Wednesday Mornings at Binh Tho",
+        heading: "A Stage With No Human Referee",
         paragraphs: [
-          "Across August 3–12, 2026, Bright Summer (Trao Em Sac Ha) unfolded every Monday and Wednesday inside Binh Tho Center at 26a Street 13 in Thu Duc—moving through three dedicated volunteer phases: First Summer Streak (grassroots fundraising and lesson prep), Painting Summer (crafts, STEM discovery, and live science experiments), and Keeping Summer Hues (celebrating what the children built).",
-          "Joining F-Code—FPT University's twelve-year-old student tech club—alongside SiTiGroup volunteers during Painting Summer, I shipped a live, screen-interactive AI playroom app so neighborhood kids with rare access to laptops could touch, prompt, and explore how technology responds in real time.",
+          "Across August 3–12, 2026—every Monday and Wednesday at Binh Tho Center, 26a Street 13, Thu Duc—Bright Summer (Trao Em Sac Ha) grew from grassroots prep and STEM crafts into the Gala LHTT Summer 2026 showcase. F-Code volunteers built the gala's interactive AI games.",
+          "One stage rule changed everything: no MC or volunteer could mediate play. Children had to speak or show objects directly to the AI. Yet browser speech recognition routinely drops Vietnamese diacritics from young voices in a noisy hall, replies had to keep polite \"dạ/thưa\" grammar, and anything slower than two or three seconds lost a child's attention.",
+          "Venue Wi-Fi could also vanish mid-show, stalling any pipeline that depended entirely on the cloud. The software had to be patient, fast, and impossible to strand.",
         ],
+      },
+      {
+        type: "split5050",
+        left: {
+          imageSrc: "/media/projects/project-03.jpg",
+          alt: "Children smiling with colorful handmade paper flower crafts during Lưu Giữ Sắc Hạ at Binh Tho Center, Thu Duc",
+        },
+        right: {
+          imageSrc: "/media/projects/siti-koon-stage-43.jpg",
+          alt: "KOON interactive web stage displaying five unlocked rainbow arches, a Vietnamese riddle prompt, and speech transcript feedback",
+        },
       },
       {
         type: "imageText",
@@ -538,9 +631,64 @@ export const PROJECTS: ProjectItem[] = [
         },
         align: "left",
         aspect169: true,
-        heading: "Software Measured in Shared Curiosity",
+        heading: "Strict Answers, Spoiler-Free Hints",
         paragraphs: [
-          "Designing for a charity classroom strips every ounce of engineering vanity away. You hide every sharp technical edge, enlarge every inviting visual cue, and step back the moment a child leans toward the monitor and asks, 'Wait—can we try mine next?'",
+          "In KOON, each answer loses accents, spaces, and leading classifiers like \"con\" or \"trái,\" then must match an alias exactly—fuzzy matching was cut after \"con gà\" passed for \"sư tử.\" Hits fire pre-cached Kokoro clips instantly; anything else reaches gpt-4o-mini, which never sees the answer, while a _leaks_answer() backstop discards spoilers.",
+          "In Tìm Nắng, two to six team stations send webcam frames to gpt-4o-mini vision, scoring N..1 points by finish order while a master audio queue announces every team in turn.",
+        ],
+      },
+      {
+        type: "split5050",
+        left: {
+          imageSrc: "/media/projects/siti-timnang-master-43.jpg",
+          alt: "Tìm Nắng master scoreboard UI tracking live scores and finish-order medals across four student teams",
+        },
+        right: {
+          imageSrc: "/media/projects/siti-timnang-station-43.jpg",
+          alt: "Tìm Nắng team vision station scanner matching a green bottle with GPT-4o-mini vision and awarding finish points",
+        },
+      },
+      {
+        type: "text",
+        heading: "What Survived the Live Stage",
+        paragraphs: [
+          "We delivered two self-contained FastAPI WebSocket apps running side by side. KOON (port 8000) guides children through a seven-riddle rainbow quest, pausing at operator-cued intro and recap stops so the hall can shout back before a magic reveal and recap video. Tìm Nắng (port 8001) runs six blind-bag rounds for two to six teams, with spoken scores and N..1 rank points.",
+          "Input stays locked while the AI grades, so overlapping shouts never pile up. Exact alias matching, local Kokoro speech, and pre-recorded voice packs keep working offline, while force-accept, skip, replay, and manual vision approval let an operator rescue any glitch—no volunteer stepping in, no frozen screen.",
+          "Strip away the engineering ego, and what remained visible on stage was simple: children crowding the laptops, laughing at KOON's riddles, and asking to play again. That, more than any latency number, was the real test we had built for.",
+        ],
+      },
+      {
+        type: "mobileShowcase",
+        darkSurface: false,
+        screens: [
+          {
+            imageSrc: "/media/projects/mobile-siti-a.jpg",
+            alt: "KOON portrait UI showing the glowing five-band rainbow, fox host, and Vietnamese answer bar",
+          },
+          {
+            imageSrc: "/media/projects/mobile-siti-b.jpg",
+            alt: "Tìm Nắng mobile master scoreboard tracking team rankings and operator controls",
+          },
+          {
+            imageSrc: "/media/projects/mobile-siti-c.jpg",
+            alt: "Tìm Nắng mobile station scanner capturing target objects and confirming vision points",
+          },
+        ],
+      },
+      {
+        type: "awards",
+        heading: "Field Milestones",
+        awards: [
+          {
+            title: "Appreciation Certificate · Gala LHTT Summer 2026",
+            organization: "F-Code × SiTiGroup",
+            year: "08/2026",
+          },
+          {
+            title: "Zero-MC Live Stage · KOON (:8000) & Tìm Nắng (:8001)",
+            organization: "Binh Tho Center",
+            year: "08/2026",
+          },
         ],
       },
     ],
@@ -557,13 +705,13 @@ export const PROJECTS: ProjectItem[] = [
       "768-dim pgvector RAG",
       "Gemini SSE Streaming",
       "FastAPI & Supabase",
-      "Next.js 16",
+      "Next.js 16 App Router",
     ],
     tags: ["Next.js 16", "FastAPI", "pgvector", "Gemini AI"],
     year: "2026",
     liveUrl: "https://github.com/damletuananh/chichan_platform",
     summary:
-      "Mentoring high-school researchers building a confidential youth sex-education platform—uniting WHO/CDC 768-dim pgvector RAG, Gemini SSE streaming, and empathetic AI personas forged from two earlier hackathon seasons.",
+      "Mentoring high-school researchers on an adolescent health & safety platform: 768-dim pgvector RAG, Gemini SSE streaming, anti-evasion moderation, Next.js 16.",
     featured: true,
     layoutStyle: 4,
     primaryMedia: {
@@ -580,15 +728,27 @@ export const PROJECTS: ProjectItem[] = [
           alt: "Sunlit travertine sanctuary bathed in slatted daylight with archival volumes and twin matte vessels along a stone bench, evoking ChiChan confidential youth health space",
         },
         caption:
-          "WHO/CDC health truth indexed in 768-dim pgvector, delivered through empathetic Gemini SSE personas.",
+          "22 PostgreSQL tables, 768-dim pgvector retrieval, and five empathetic Gemini personas, deployed at chichan.vercel.app.",
       },
       {
         type: "text",
-        heading: "Grounded Truth, Spoken With Human Warmth",
+        heading: "Questions Teenagers Cannot Ask Aloud",
         paragraphs: [
-          "From January to October 2026, I mentored a student research team from Giong Ong To High School in Ho Chi Minh City preparing ChiChan for a national science showcase. Adolescent sex education lives in fragile silence: teenagers hesitate to ask adults face-to-face, yet generic chatbots either preach stiffly or hallucinate unsafe guidance.",
-          "Everything I learned across two unrewarded SEAL seasons—Spring 2026's strict internal-document RAG and Summer 2026's autonomous agent orchestration—crystallized here. We indexed vetted WHO and CDC educational guidelines inside Supabase PostgreSQL via 768-dimensional pgvector embeddings and real-time Gemini SSE streaming, while shaping the AI agents into distinct, empathetic human personas so young people feel safe opening up without fear of judgment.",
+          "From January to October 2026, I mentored student researchers at Giong Ong To High School as they prepared ChiChan for a national scientific showcase. Teenagers carry urgent questions about puberty, consent, cyber-grooming, and sextortion, yet search engines return age-inappropriate noise, asking parents feels paralyzing, and ungrounded chatbots can hallucinate harmful advice.",
+          "The students envisioned a four-role platform: courses, quizzes, an anonymous forum, and five AI roleplay rooms. Deploying it across Vercel, Render, and Supabase's transaction pooler exposed real production walls. Holding database sessions open through multi-second token streams exhausted a ten-connection pool; serverless proxies timed out long chats; Next.js 16 baked API URLs into static bundles; and synchronous bcrypt froze the event loop during registration bursts.",
+          "Each wall became a chance to teach why boundaries matter, not just how to patch them.",
         ],
+      },
+      {
+        type: "split5050",
+        left: {
+          imageSrc: "/media/projects/project-04.jpg",
+          alt: "Sculpted matte amber glass vessels beside calm archival books on sunlit travertine stone, evoking ChiChan empathetic youth guidance",
+        },
+        right: {
+          imageSrc: "/media/projects/chichan-landing-43.jpg",
+          alt: "ChiChan Education landing interface built for Giong Ong To High School students, parents, and counselors",
+        },
       },
       {
         type: "imageText",
@@ -597,9 +757,64 @@ export const PROJECTS: ProjectItem[] = [
           alt: "Ascending stepped layers of translucent parchment framed by cut amber blocks on warm travertine stone, symbolizing ChiChan structured 768-dim pgvector RAG boundaries",
         },
         align: "right",
-        heading: "Architecture Teenage Builders Could Defend",
+        heading: "Short Transactions, Honest Guardrails",
         paragraphs: [
-          "Separating Next.js 16 streaming consumption from FastAPI retrieval orchestration and Supabase pgvector indexing gave first-time student engineers clear, legible boundaries—letting them trace every answer back to verified sources and defend their craft calmly before competition judges.",
+          "Rather than holding one database session across an entire AI reply, our chat stream opens two brief transactions. The first saves the student's message and retrieves the two closest guideline chunks through 768-dim pgvector HNSW search; the connection closes before Gemini starts streaming; the second briefly reopens to record scores. A custom parser streams the persona's dialogue live while structured JSON fields finish behind it.",
+          "Moderation strips zero-width characters and collapses Cyrillic and leetspeak homoglyphs across 40+ patterns, yet whitelists clinical safety phrases like \"dụ dỗ\" (to lure) so real warnings are never censored. A force-dynamic /api/app-config route, enforced by a build-time check, keeps backend URLs out of compiled bundles, and bcrypt hashing moves off the event loop.",
+        ],
+      },
+      {
+        type: "split5050",
+        left: {
+          imageSrc: "/media/projects/chichan-roleplay-43.jpg",
+          alt: "ChiChan interactive AI roleplay room with Hoàng Nam practicing online boundary safety and safety-score progression",
+        },
+        right: {
+          imageSrc: "/media/projects/chichan-forum-43.jpg",
+          alt: "ChiChan moderated anonymous community forum screen allowing students to raise questions safely",
+        },
+      },
+      {
+        type: "text",
+        heading: "A Platform Judges Could Trust",
+        paragraphs: [
+          "ChiChan now runs at chichan.vercel.app on 22 normalized tables with idempotent migrations, Coursera-style quiz cooldowns (three attempts, a 15-minute wait, an 80% pass mark), and roughly 350 KB trimmed from client bundles by lazy-loading PDF export, image capture, and confetti libraries only when needed.",
+          "Five calibrated roleplay rooms give each hard topic a human face: Hoàng Nam on stranger safety, Tuấn Anh on sextortion—citing Vietnamese Penal Code Article 170 and the National Child Protection Helpline 111—Dr. Minh Trang on adolescent health, Bảo Khang on parent-teen dialogue, and Linh Chi on body-shaming support.",
+          "For me as their mentor, the payoff was watching first-time engineers inherit strict routers → services → repositories → models boundaries distilled from two SEAL seasons—where every AI turn traces back to verified guidelines, and every design choice can be explained calmly to competition judges.",
+        ],
+      },
+      {
+        type: "mobileShowcase",
+        darkSurface: true,
+        screens: [
+          {
+            imageSrc: "/media/projects/mobile-chichan-a.jpg",
+            alt: "ChiChan portrait stack pairing the Giong Ong To High School hero screen and structured learning catalog",
+          },
+          {
+            imageSrc: "/media/projects/mobile-chichan-b.jpg",
+            alt: "ChiChan mobile plate featuring Dr. Minh Trang counselor persona above live boundary-safety dialogue",
+          },
+          {
+            imageSrc: "/media/projects/mobile-chichan-c.jpg",
+            alt: "ChiChan mobile persona pair featuring Linh Chi and Bảo Khang roleplay counselors",
+          },
+        ],
+      },
+      {
+        type: "awards",
+        heading: "Research & Production",
+        awards: [
+          {
+            title: "National Student Research Showcase Mentor",
+            organization: "Giong Ong To HS",
+            year: "2026",
+          },
+          {
+            title: "22 PG Tables · 768-dim pgvector Live Deployment",
+            organization: "chichan.vercel.app",
+            year: "2026",
+          },
         ],
       },
     ],
@@ -611,13 +826,14 @@ export const PROJECTS: ProjectItem[] = [
     title: "Self-Storage Platform",
     titleLines: ["Self-Storage", "Platform"],
     client: "Full-Stack Logistics",
-    role: "Full-Stack Developer",
-    services: ["React", "Spring Boot", "SQL Server", "REST API"],
-    tags: ["React", "Spring Boot", "SQL Server", "REST API"],
+    role: "Frontend Lead & System Design",
+    services: ["React 19, Vite & Three.js", "Java 21 & Spring Boot 4", "MySQL 8.4 & Flyway", "PayOS HMAC Webhooks"],
+    tags: ["React 19", "Spring Boot 4", "MySQL 8.4", "Three.js"],
     year: "2026",
-    liveUrl: "https://github.com/damletuananh/swp391",
+    designCredit: "StorageHub (CargoDepot mirror) w/ An, Phuc, Nhat Huy & Phu",
+    liveUrl: "https://github.com/damletuananh/CargoDepot",
     summary:
-      "Eighteen months connecting digital leasing to physical warehouse truth—unifying unit discovery, transparent duration pricing, and staff inventory workflows across React, Spring Boot, and SQL Server.",
+      "StorageHub (CargoDepot): a contract-first self-storage platform with a React 19 + Three.js warehouse twin, Java 21 Spring Boot 4, MySQL 8.4, and PayOS webhooks.",
     featured: true,
     layoutStyle: 5,
     primaryMedia: {
@@ -632,26 +848,93 @@ export const PROJECTS: ProjectItem[] = [
           alt: "Daylight architectural pavilion framing folded brushed-steel panels and sculpted travertine arches inside a sunlit gallery, reflecting Self-Storage Platform bay logistics",
         },
         caption:
-          "Built across 01/2025 – 08/2026 bridging customer bay discovery with live warehouse operations.",
+          "StorageHub (CargoDepot): a contract-first React 19 and Three.js warehouse twin over Spring Boot 4 and MySQL 8.4.",
       },
       {
         type: "text",
-        heading: "Keeping Digital Leasing Honest With Floor State",
+        heading: "When Screens Drift From Shelves",
         paragraphs: [
-          "Storage software stays invisible until a renter books a bay online that staff have already allocated on the warehouse floor. Built steadily from January 2025 through August 2026, this full-stack system binds public unit discovery directly to internal warehouse workflows.",
-          "Customers compare bay dimensions, calculate duration pricing transparently, and initiate leases online, while warehouse staff manage allocations, check-ins, and turnover from one shared source of truth.",
+          "What began as a Phase 0 UI proposal for our SWP391 course grew, in September 2026, into StorageHub—mirrored as CargoDepot—a five-role, 29-screen self-storage platform. Warehouse software fails wherever screens drift from physical bays: two shoppers pay deposits for the same unit milliseconds apart, staff drag tasks to Done without collecting rent or signatures, expired holds wait on racy batch jobs, and rounding or timezone slips quietly corrupt VND ledgers.",
+          "The naive fixes make it worse. Locking a unit on click lets unpaid users hoard bays; letting React compute expiry dates forks client state from server truth; and outsourcing auth to Auth0 or contract scans to public Cloudflare R2 links would split user identity and expose private signed documents.",
+          "We needed one source of truth that the warehouse floor, the payment gateway, and the interface could all agree on.",
         ],
+      },
+      {
+        type: "split5050",
+        left: {
+          imageSrc: "/media/projects/project-05.jpg",
+          alt: "Modular brushed-steel louver storage compartments and travertine piers striped with daylight for Self-Storage Platform",
+        },
+        right: {
+          imageSrc: "/media/projects/storagehub-facilities-43.jpg",
+          alt: "StorageHub multi-facility directory screen isolating depots, pricing policies, and capacity status",
+        },
       },
       {
         type: "imageText",
         media: {
           imageSrc: "/media/projects/project-05-detail.jpg",
-          alt: "Twilight geometric concrete warehouse vaults and monumental columns lit by warm amber recessed slits under a dusk sky, evoking Self-Storage Platform Spring Boot and SQL Server durability",
+          alt: "Twilight geometric concrete warehouse vaults and monumental columns lit by warm amber recessed slits under a dusk sky, evoking StorageHub's Spring Boot and MySQL 8.4 durability",
         },
         align: "left",
-        heading: "Where Domain Discipline Quietly Began",
+        heading: "Payment First, Truth on Read",
         paragraphs: [
-          "Modeling contracts, multi-tier durations, and role-scoped workflows inside SQL Server behind explicit Spring Boot REST controllers forced me to think beneath the surface UI—planting early roots for my late-2026 turn toward deliberate System Thinking.",
+          "Everything starts from a 2,797-line OpenAPI contract and 22 Flyway-owned MySQL 8.4 entities storing VND as exact decimals. Checkout never locks a bay before payment: whoever settles the deposit first holds it. PayOS webhooks are HMAC-verified and lock the unit row; the first payment wins the reservation and a draft contract, while any concurrent loser is flagged for refund through an isolated support ticket that cannot trigger retry storms.",
+          "Time-based states like no-show expiry and late fees derive idempotently on read. Committing rent outside the check-in lock with Propagation.NOT_SUPPORTED ended MySQL foreign-key deadlocks. On the frontend, React 19 and Vite pair Neo-Brutalist tokens with a Three.js two-floor warehouse viewer for picking live units.",
+        ],
+      },
+      {
+        type: "split5050",
+        left: {
+          imageSrc: "/media/projects/storagehub-sizes-43.jpg",
+          alt: "StorageHub unit size catalog from 1.5 m² lockers to 16.0 m² commercial bays with axonometric diagrams",
+        },
+        right: {
+          imageSrc: "/media/projects/storagehub-kanban-43.jpg",
+          alt: "StorageHub operations Kanban board enforcing check-in, checkout, cleaning, and server-side 409 snap-back gates",
+        },
+      },
+      {
+        type: "text",
+        heading: "Guardrails the Floor Can Feel",
+        paragraphs: [
+          "Operational rules now live in the system rather than in staff memory. Dragging a Kanban card to Done returns a structured 409 TASK_SNAP_BACK whenever a closing step is missing—rent not collected, contract not signed, access code not handed over, or settlement not confirmed—and the card simply snaps back to its column.",
+          "Access codes stay masked until post-payment check-in; unsigned seven-day extension addendums roll back cleanly; and forced liquidation locks re-rental behind a mandatory cleaning task. Across 42 Flyway migrations, a 5,000 ₫ minimum deposit that clears PayOS's 2,000 ₫ bank floor, and pricing-policy snapshots, every rule is enforced server-side, never by convention.",
+          "Leading the frontend alongside An, Phuc, Nhat Huy, and Phu, I authored nineteen StorageHub pull requests—Neo-Brutalist Three.js unit picking, four-person shift scheduling, multi-facility isolation, and role-scoped Kanban flows—each binding the interface to server truth instead of inventing it.",
+        ],
+      },
+      {
+        type: "mobileShowcase",
+        darkSurface: true,
+        screens: [
+          {
+            imageSrc: "/media/projects/mobile-storage-a.jpg",
+            alt: "StorageHub Step 01 Neo-Brutalist UI card featuring the interactive Three.js 3D unit picker",
+          },
+          {
+            imageSrc: "/media/projects/mobile-storage-b.jpg",
+            alt: "StorageHub Step 02 Neo-Brutalist UI card highlighting QR deposit payment and contract reservation",
+          },
+          {
+            imageSrc: "/media/projects/mobile-storage-c.jpg",
+            alt: "StorageHub Step 03 Neo-Brutalist UI card showing masked access code release at depot check-in",
+          },
+        ],
+      },
+      {
+        type: "awards",
+        heading: "Engineering Scope",
+        awards: [
+          {
+            title: "Frontend Lead · 19 PRs Across 29 Screens (SWP391)",
+            organization: "StorageHub",
+            year: "09/2026",
+          },
+          {
+            title: "42 Flyway Migrations · PayOS HMAC & 409 Snap-Back",
+            organization: "CargoDepot",
+            year: "2026",
+          },
         ],
       },
     ],
@@ -664,12 +947,12 @@ export const PROJECTS: ProjectItem[] = [
     titleLines: ["UndoRedo", "Canvas"],
     client: "Open Source Engine",
     role: "Creator & Systems Engineer",
-    services: ["Dual-Stack LIFO", "HTML5 Canvas", "Java", "O(1) State Engine"],
-    tags: ["Java", "HTML5 Canvas", "Dual-Stack LIFO", "Algorithms"],
+    services: ["Dual-Stack LIFO Engine", "Command Pattern (Java)", "Servlet 3.1 & Gson API", "HTML5 Canvas & JSP"],
+    tags: ["Java", "HTML5 Canvas", "Dual-Stack LIFO", "Command Pattern"],
     year: "2025",
     liveUrl: "https://github.com/damletuananh/UndoRedo-Canvas",
     summary:
-      "Making foundational data structures tactile: an interactive HTML5 Canvas sketching engine driven by a Dual-Stack (LIFO) Java state machine where every stroke, Undo, and Redo runs in O(1) time.",
+      "An HTML5 Canvas backed by a Java Servlet Command Pattern and a dual-stack LIFO engine capped at 50: O(1) push/pop, redo pruning, and Ghost-Undo protection.",
     featured: true,
     layoutStyle: 6,
     primaryMedia: {
@@ -691,26 +974,15 @@ export const PROJECTS: ProjectItem[] = [
           alt: "Overhead canvas studio worktable pairing sweeping midnight-indigo and amber ink brushstrokes on cotton rag paper with dual parallel vertical stacks of dark-blue and amber pigment stones",
         },
         caption:
-          "Constant-time O(1) Dual-Stack (LIFO) state invariants brought to life on HTML5 Canvas.",
+          "Java Command Pattern and bounded dual-stack LIFO invariants driving an HTML5 Canvas that survives page reloads.",
       },
       {
         type: "text",
-        heading: "Data Structures Your Hand Can Feel",
+        heading: "Making Stacks Visible, Not Abstract",
         paragraphs: [
-          "Textbook stacks usually stay trapped in dry terminal printouts, hiding why strict invariants make creative tools feel instantaneous under your fingers. UndoRedo Canvas turns a pure Dual-Stack (LIFO) state machine into a sketching workspace you can test directly.",
-          "Each committed stroke pushes onto the undo stack in O(1) time; stepping backward pops cleanly onto the redo stack; drawing a fresh mark mid-history clears invalidated future branches deterministically.",
-        ],
-      },
-      {
-        type: "imageText",
-        media: {
-          imageSrc: "/media/projects/project-06-detail.jpg",
-          alt: "Dual parallel vertical stacks of dark-blue and amber pigment stones resting on travertine, illustrating UndoRedo Canvas deterministic LIFO Undo and Redo invariants",
-        },
-        align: "right",
-        heading: "Calm Surfaces Start With Honest State",
-        paragraphs: [
-          "Bridging clean Java state modeling with immediate HTML5 Canvas rendering reinforced an enduring conviction: calm, predictable interfaces are never cosmetic—they emerge from clarity at the data layer underneath.",
+          "In Data Structures and Algorithms (CSD201), LIFO stacks usually live inside console output that hides why invariants matter. So I wired a real workspace instead: a Servlet 3.1 and JSP backend behind an 800×500 HTML5 canvas, where users add squares and circles and drag them into place.",
+          "Real interaction immediately exposed three history bugs. Timeline hallucination: after undoing a move, a fresh edit left orphaned futures waiting on the redo stack. Unbounded growth: an uncapped history quietly bloats server session memory. Ghost-undo spam: clicking a shape and releasing on the same pixel fired zero-distance MOVE commands that polluted the undo stack.",
+          "Each bug looked small on its own. Together, they broke the one promise every editor makes: that undo takes you exactly one honest step back.",
         ],
       },
       {
@@ -720,9 +992,76 @@ export const PROJECTS: ProjectItem[] = [
           alt: "Overhead studio sheet of sweeping midnight-indigo and amber ink brushstrokes on textured cotton rag paper beside stacked state discs",
         },
         right: {
-          imageSrc: "/media/projects/project-06-detail.jpg",
-          alt: "Overhead study of dual parallel vertical stacks of dark-blue and amber pigment stones on travertine",
+          imageSrc: "/media/projects/undoredo-ui-main-43.jpg",
+          alt: "Authentic Canvas Undo/Redo Engine HTML5 workspace displaying toolbar actions and four interactive shapes",
         },
+      },
+      {
+        type: "imageText",
+        media: {
+          imageSrc: "/media/projects/project-06-detail.jpg",
+          alt: "Dual parallel vertical stacks of dark-blue and amber pigment stones resting on travertine, illustrating UndoRedo Canvas deterministic LIFO Undo and Redo invariants",
+        },
+        align: "right",
+        heading: "Reversible Deltas, Bounded Memory",
+        paragraphs: [
+          "Rather than snapshotting every shape on each action, an IAction interface (execute and undo) isolates reversible deltas inside AddAction and MoveAction, which remembers old and new coordinates. UndoRedoManager pairs two ArrayDeque stacks capped at 50: every new action clears the redo stack, and the oldest record is evicted in O(1) with removeLast().",
+          "History lives server-side: CanvasApiServlet stores the manager in HttpSession, so shapes and undo stacks survive an F5 reload without any database. In the browser, drags preview instantly on every mouse move, but a MOVE is committed only when the pointer travels more than one pixel.",
+        ],
+      },
+      {
+        type: "split5050",
+        left: {
+          imageSrc: "/media/projects/undoredo-ui-move-43.jpg",
+          alt: "Live MoveAction transition on the Canvas Undo/Redo Engine updating shape coordinates cleanly after drag release",
+        },
+        right: {
+          imageSrc: "/media/projects/undoredo-ui-undo-43.jpg",
+          alt: "Deterministic LIFO Ctrl+Z undo state on the Canvas Undo/Redo Engine restoring the prior coordinate snapshot",
+        },
+      },
+      {
+        type: "text",
+        heading: "Six Classes, Zero Surprises",
+        paragraphs: [
+          "The finished engine is six focused Java classes—IAction, Shape, AddAction, MoveAction, UndoRedoManager, and CanvasApiServlet—plus vanilla JavaScript that handles Ctrl+Z and Ctrl+Y shortcuts and top-down hit testing. Together they deliver deterministic ADD, MOVE, UNDO, REDO, and RESET transitions, with redo pruning, a hard memory ceiling, and no phantom history entries left behind.",
+          "Honesty matters here: push, pop, and eviction run in O(1), while locating a shape by ID remains a linear list scan—a fair trade for fifty-step histories on a single canvas, and one I would rather state plainly than overclaim.",
+          "Keeping scope deliberately tight—squares, circles, and reversible coordinates, without deletion trees or database round-trips—made every invariant visible. It forged a belief I still build on today: calm, predictable interfaces begin with disciplined state transitions underneath.",
+        ],
+      },
+      {
+        type: "mobileShowcase",
+        darkSurface: true,
+        screens: [
+          {
+            imageSrc: "/media/projects/mobile-undoredo-a.jpg",
+            alt: "Canvas Undo/Redo Engine portrait screen showing initial square and circle placement",
+          },
+          {
+            imageSrc: "/media/projects/mobile-undoredo-b.jpg",
+            alt: "Canvas Undo/Redo Engine portrait screen after pushing Drag/Add actions onto the LIFO history stack",
+          },
+          {
+            imageSrc: "/media/projects/mobile-undoredo-c.jpg",
+            alt: "Canvas Undo/Redo Engine portrait screen after deterministic Ctrl+Z rollback and redo branch reset",
+          },
+        ],
+      },
+      {
+        type: "awards",
+        heading: "System Benchmarks",
+        awards: [
+          {
+            title: "Dual-Stack Bounded LIFO Engine (50-Step Cap)",
+            organization: "CSD201 · FPTU",
+            year: "2025",
+          },
+          {
+            title: "6 Focused Java Classes · Servlet HttpSession State",
+            organization: "UndoRedo-Canvas",
+            year: "2025",
+          },
+        ],
       },
     ],
   },
@@ -749,8 +1088,8 @@ export const CLIENTS: ClientRow[] = [
     featured: true,
     tooltipLabel: "National Track · UIT VNU-HCM",
     tooltipNote:
-      "3rd Place for SmartRoute—forecasting Ho Chi Minh City gridlock +15/+30/+60m ahead across 9,841 segments at 97.78% XGBoost accuracy.",
-    url: "https://github.com/damletuananh",
+      "3rd Place for SmartRoute—forecasting Ho Chi Minh City gridlock +15/+30/+60m ahead across 9,841 segments at 97.78% XGBoost accuracy, rebuilt live in 11/2026.",
+    url: "https://github.com/bechovang/webdev-vong-2",
   },
   {
     id: "m-seal",
@@ -760,7 +1099,8 @@ export const CLIENTS: ClientRow[] = [
     featured: true,
     tooltipLabel: "QA Podium -> RAG -> IoT Safety",
     tooltipNote:
-      "Fall 2025 Top 3 Agile QA (SEAL Underrate), Spring 2026 internal-only company RAG chatbot, and Summer 2026 WebSocket AI × IoT factory-floor safety.",
+      "Fall 2025 Top 3 Agile QA (SEAL Underrate), Spring 2026 document-bound company RAG chatbot, and Summer 2026 safety-shielded MQTT self-healing IIoT agents.",
+    url: "https://github.com/bechovang/SEAL-Underrate",
   },
   {
     id: "m-fptu",
@@ -790,7 +1130,8 @@ export const CLIENTS: ClientRow[] = [
     featured: true,
     tooltipLabel: "03–12/08/2026 · Mon & Wed, Thu Duc",
     tooltipNote:
-      "3-phase F-Code × SiTiGroup campaign at Binh Tho Center (26a Street 13), sparking kids' wonder through a screen-interactive AI playroom.",
+      "3-phase F-Code × SiTiGroup campaign at Binh Tho Center (26a Street 13), closing with KOON, a Live2D riddle host, and Tìm Nắng, a 2–6-team AI vision race.",
+    url: "https://github.com/bechovang/fcode-siti-AI",
   },
   {
     id: "m-chichan",
@@ -800,7 +1141,7 @@ export const CLIENTS: ClientRow[] = [
     featured: true,
     tooltipLabel: "National Research Mentorship",
     tooltipNote:
-      "Mentored Giong Ong To High School students uniting WHO/CDC 768-dim pgvector RAG, Gemini SSE streaming, and empathetic human personas.",
+      "Mentored Giong Ong To High School students uniting 768-dim pgvector safety & health RAG, Gemini SSE streaming, and empathetic human personas.",
     url: "https://github.com/damletuananh/chichan_platform",
   },
   {
@@ -891,9 +1232,9 @@ export const SERVICES: ServiceItem[] = [
       "Decoupled APIs, honest domain state, and relational plus vector stores designed so future engineers can extend systems without fear.",
     items: [
       "FastAPI & Spring Boot",
-      "PostgreSQL, pgvector & SQL Server",
+      "PostgreSQL, pgvector & MySQL",
       "Supabase Auth & Storage",
-      "REST Schemas & WebSocket Telemetry",
+      "OpenAPI Contracts & MQTT / WebSockets",
     ],
   },
   {
@@ -906,7 +1247,7 @@ export const SERVICES: ServiceItem[] = [
       "768-dim pgvector Semantic RAG",
       "Multi-Agent & Persona Design",
       "Gemini SSE & OpenRouter / Claude",
-      "XGBoost <2ms & IoT Actuators",
+      "XGBoost <2ms & Safety-Shielded IIoT",
     ],
   },
   {
@@ -943,8 +1284,8 @@ export const ABOUT_CONTENT: AboutContentData = {
     "At home my parents called me \"Cún,\" and both family and teachers knew the same steady traits: respectful, polite, quick-witted, and eager to learn. At fifteen, entering Duong Van Thi High School's third cohort in Thu Duc City as post-COVID classes reopened in early 2022, that alertness kept me pulling apart open HTML, CSS, JavaScript, ReactJS, Tailwind CSS, AngularJS, and Bootstrap templates before formal theory—rebuilding designs just to watch how interfaces breathed. By June 2022, at sixteen, winning 2nd Prize at the Thu Duc City Youth Informatics Olympiad anchored that visual wonder in real algorithmic footing.",
     "Seeing promise in a small circle of us, our Informatics teacher trusted us to co-found the school's very first STEM/STEAM club (01/2022 – 05/2023), rallying teammates into citywide robotics and autonomous-vehicle contests to put a young school on the map. Then Grade 12 brought the hardest trade-off of my teens. Coding was what I loved most, yet Informatics did not count toward core university entrance admissions at the time—so I stepped off the Informatics roster to join the Chemistry Olympiad team, choosing the long horizon over immediate attachment.",
     "Arriving at FPT University Ho Chi Minh City in September 2024—on an intense three-semester-per-year calendar and inside its twelve-year-old F-Code technical club—dropped me straight into the first wave of ChatGPT and Cursor IDE. Rather than surrendering thought to autocomplete, I built a habit of letting the AI agent attempt even tiny bugs I already knew how to fix, tracing its reasoning step by step until I caught its smallest blind spots and turned prompt discipline into reliable workflows often costing $0.",
-    "That discipline carried me through three consecutive seasons of the Software Engineering Agile League (SEAL), hosted by the Software Engineering Department and Student Affairs Office (CTSV) at FPT University HCMC. On 01–02/11/2025 (Fall 2025, \"AI Agents for Software Innovation\"), Team UNDERATE won 3rd Place (Top 3 Finalist) in Agile QA with SEAL Underrate (Next.js, Playwright, and three schema-locked agents). Spring 2026 (11–12/04/2026, \"Mastering Domain-Specific AI RAG Systems\") narrowed focus to an internal employee AI chatbot strictly constrained to verified company documents via RAG; Summer 2026 (15–16/08/2026, \"AI-Driven Smart Operations: Turning Real-Time IoT Data into Intelligent Actions\") streamed real-time WebSocket telemetry (temperature, humidity, and smoke) into factory equipment safety AI agents to modulate IoT actuators before hazards escalated, earning three-season SEAL completion honors. Between them, SmartRoute—forecasting 9,841 Ho Chi Minh City segments at 97.78% XGBoost accuracy and 60 FPS—took 3rd Place at WebDev Adventure (05/2026).",
-    "Those two unrewarded hackathons forged what mattered next: mentoring Giong Ong To High School students on ChiChan (01/2026 – 10/2026), grounding WHO/CDC guidance in 768-dim pgvector RAG while shaping Gemini SSE agents into empathetic personas teenagers trust. Every Monday and Wednesday of Bright Summer (08/2026) at Binh Tho Center (26a Street 13, Thu Duc), an F-Code × SiTiGroup interactive AI playroom brought that care to children. That affectionate, warmhearted instinct to help wherever needed holds steady away from screens too—across lunar full-moon temple kitchens (01/2022 – Present) and mobile militia holiday patrols (04/2025 – Present).",
+    "That discipline carried me through three consecutive seasons of the Software Engineering Agile League (SEAL), hosted by the Software Engineering Department and Student Affairs Office (CTSV) at FPT University HCMC. On 01–02/11/2025 (Fall 2025, \"AI Agents for Software Innovation\"), Team UNDERATE won 3rd Place (Top 3 Finalist) in Agile QA with SEAL Underrate (Next.js, Playwright, and three schema-locked agents). Spring 2026 (11–12/04/2026, \"Mastering Domain-Specific AI RAG Systems\") narrowed focus to an internal employee AI chatbot strictly constrained to verified company documents via RAG; Summer 2026 (15–16/08/2026, \"AI-Driven Smart Operations: Turning Real-Time IoT Data into Intelligent Actions\") streamed MQTT telemetry from six factory devices into self-healing agents whose every suggestion must pass a deterministic SafetyShield before any actuator moves, earning three-season SEAL completion honors. Between them, SmartRoute—forecasting 9,841 Ho Chi Minh City segments at 97.78% XGBoost accuracy and 60 FPS—took 3rd Place at WebDev Adventure (05/2026), and in 11/2026 I rebuilt it into a live Thu Duc GIS command center on React 19, Leaflet, and FastAPI WebSockets.",
+    "Those two unrewarded hackathons forged what mattered next: mentoring Giong Ong To High School students on ChiChan (01/2026 – 10/2026), grounding adolescent health and online-safety guidance—Vietnamese Penal Code Art. 170 and the National Child Protection Helpline 111 among it—in 768-dim pgvector RAG while shaping Gemini SSE agents into empathetic personas teenagers trust. Every Monday and Wednesday of Bright Summer (08/2026) at Binh Tho Center (26a Street 13, Thu Duc), F-Code × SiTiGroup volunteers brought that care to children, closing the summer gala with KOON, a Live2D riddle host, and Tìm Nắng, a 2–6-team AI vision race that needed no human referee. That affectionate, warmhearted instinct to help wherever needed holds steady away from screens too—across lunar full-moon temple kitchens (01/2022 – Present) and mobile militia holiday patrols (04/2025 – Present).",
     "Today, backed by seven completed Coursera Specializations across Software Engineering (HKUST), UX Research and Web Design (Michigan), Java OOP (Duke & UC San Diego), Generative AI (IBM), and Academic Inquiry (Sydney), I am making my clearest pivot yet: walking away from the habit of shipping a working screen at any price while leaving a chaotic battlefield behind the scenes—and committing instead to clean boundaries, honest abstractions, and durable systems a real team can trust.",
   ],
   awwwardsHeading: "7X COURSERA",
@@ -1052,7 +1393,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     period: "11–12/04 & 15–16/08/2026",
     title: "SEAL Spring & Summer · RAG × IoT",
     context:
-      "Spring 2026 (11–12/04/2026, \"Mastering Domain-Specific AI RAG Systems\") built an internal employee AI chatbot strictly constrained to verified company documents via RAG; Summer 2026 (15–16/08/2026, \"AI-Driven Smart Operations: Turning Real-Time IoT Data into Intelligent Actions\") streamed WebSocket temperature, humidity & smoke telemetry into factory equipment safety AI agents to modulate IoT actuators—honored at Summer 2026 for completing all three consecutive SEAL seasons.",
+      "Spring 2026 (11–12/04/2026, \"Mastering Domain-Specific AI RAG Systems\") built an internal employee AI chatbot strictly constrained to verified company documents via RAG; Summer 2026 (15–16/08/2026, \"AI-Driven Smart Operations: Turning Real-Time IoT Data into Intelligent Actions\") streamed MQTT telemetry from six factory devices into self-healing agents gated by a deterministic SafetyShield—honored at Summer 2026 for completing all three consecutive SEAL seasons.",
     highlight: "3-Season Streak",
     category: "engineering",
   },
@@ -1061,7 +1402,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     period: "01/2026 – 10/2026",
     title: "Technical Mentor · ChiChan",
     context:
-      "Crystallized SEAL RAG & agent lessons into mentoring Giong Ong To High School students on WHO/CDC 768-dim pgvector RAG + Gemini SSE streaming wrapped in empathetic personas teens trust.",
+      "Crystallized SEAL RAG & agent lessons into mentoring Giong Ong To High School students on 768-dim pgvector RAG grounded in adolescent health, Penal Code Art. 170 & Helpline 111 guidance, plus Gemini SSE personas teens trust.",
     highlight: "Tech Mentor",
     category: "community",
   },
@@ -1070,7 +1411,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     period: "05/2026",
     title: "WebDev Adventure · UIT VNU-HCM",
     context:
-      "Co-built SmartRoute predicting urban gridlock +15/+30/+60 minutes ahead across 9,841 Ho Chi Minh City road segments—97.78% XGBoost accuracy under 2ms inside a 60 FPS WebGL map.",
+      "Co-built SmartRoute predicting urban gridlock +15/+30/+60 minutes ahead across 9,841 Ho Chi Minh City segments at 97.78% XGBoost accuracy; rebuilt it in 11/2026 as a live TomTom GIS command center.",
     highlight: "3rd Place",
     category: "award",
   },
@@ -1079,7 +1420,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     period: "03–12/08/2026",
     title: "Bright Summer (Trao Em Sac Ha)",
     context:
-      "Joined F-Code × SiTiGroup every Monday & Wednesday at Binh Tho Center (26a Street 13, Thu Duc) across 3 volunteer phases—shipping a playful interactive AI room for kids.",
+      "Joined F-Code × SiTiGroup every Monday & Wednesday at Binh Tho Center (26a Street 13, Thu Duc) across 3 volunteer phases—closing the summer gala with a Live2D riddle host and a 2–6-team AI vision race.",
     category: "community",
   },
   {

@@ -6,8 +6,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   SITE_CONFIG,
   FEATURED_PROJECTS,
+  MID_MASCOT_MEDIA,
   type ProjectItem,
 } from "@/data/portfolio";
+import { DrawSvg } from "@/components/motion/DrawSvg";
+import { SignatureDrawSvg } from "@/components/svg/BrandGraphics";
 import { TransitionLink } from "@/components/providers/TransitionProvider";
 import { BigDriftTitle } from "@/components/motion/SplitTitle";
 import { Parallax } from "@/components/motion/Parallax";
@@ -222,6 +225,17 @@ export function WorkFeaturedBlock() {
 
               {project.layoutStyle === 5 ? (
                 <div className="contentContainer smaller hideResp">
+                  <div className="mascotShowcaseBox">
+                    <InnerCanvasBox
+                      imageSrc={MID_MASCOT_MEDIA.imageSrc}
+                      alt={MID_MASCOT_MEDIA.alt}
+                      mouseTrigger
+                      className="mascotCardCanvas"
+                    />
+                    <DrawSvg triggerOnScroll className="drawTextContainer">
+                      <SignatureDrawSvg variant="birdCallout" />
+                    </DrawSvg>
+                  </div>
                   <BlockAnim variant={2} />
                   <LineAnim />
                   <span className="mTag">{SITE_CONFIG.midNoteTitle}</span>
@@ -230,7 +244,7 @@ export function WorkFeaturedBlock() {
                   </div>
                   <div className="midNoteAction">
                     <TransitionLink href="/about" className="textLink">
-                      Read the full story
+                      Read milestones &amp; craft
                     </TransitionLink>
                   </div>
                 </div>
