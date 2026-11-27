@@ -344,7 +344,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Forecasting Ho Chi Minh City traffic +15/+30/+60 min across 9,841 segments at 97.78% XGBoost accuracy, rebuilt in 11/2026 as a live TomTom GIS command center.",
     designCredit: "Built with Nguyen Ngoc Phuc & Than Nhat Huy · UIT WebDev Adventure",
-    liveUrl: "https://github.com/bechovang/webdev-vong-2",
+    liveUrl: "https://github.com/bechovang/webdev-traffic-AI",
     featured: true,
     layoutStyle: 1,
     primaryMedia: {
@@ -415,7 +415,7 @@ export const PROJECTS: ProjectItem[] = [
         type: "text",
         heading: "Real-Time Telemetry and Conversational Guidance",
         paragraphs: [
-          "In 11/2026, eight of my commits turned the companion webdev-traffic-AI repository into a unified Thu Duc GIS command center over FastAPI WebSockets. A consolidated 15-minute scraper queries TomTom live flow and incident feeds in batch—spending only 960 calls a day to stay well clear of the 2,500 free-tier ceiling—and streams real-time speed drops (such as -38.5% at Cat Lai Port and -67% at central Vo Van Ngan) directly into the routing cache.",
+          "In 11/2026, eight of my commits turned the webdev-traffic-AI repository into a unified Thu Duc GIS command center over FastAPI WebSockets. A consolidated 15-minute scraper queries TomTom live flow and incident feeds in batch—spending only 960 calls a day to stay well clear of the 2,500 free-tier ceiling—and streams real-time speed drops (such as -38.5% at Cat Lai Port and -67% at central Vo Van Ngan) directly into the routing cache.",
           "Rather than forcing drivers to decipher crowded map layers while in motion, an eight-intent Vietnamese assistant powered by Qwen on OpenRouter provides natural-language guidance. Asking 'Đường Võ Văn Ngân 30 phút nữa có kẹt không?' triggers an instant forecast lookup, reports the expected LOS D delay, and renders a one-tap alternative detour directly on the interactive map canvas.",
         ],
       },
@@ -1087,7 +1087,7 @@ export const CLIENTS: ClientRow[] = [
     tooltipLabel: "National Track · UIT VNU-HCM",
     tooltipNote:
       "3rd Place for SmartRoute—forecasting Ho Chi Minh City gridlock +15/+30/+60m ahead across 9,841 segments at 97.78% XGBoost accuracy, rebuilt live in 11/2026.",
-    url: "https://github.com/bechovang/webdev-vong-2",
+    url: "https://github.com/bechovang/webdev-traffic-AI",
   },
   {
     id: "m-seal",
