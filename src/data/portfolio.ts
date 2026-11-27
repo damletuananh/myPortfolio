@@ -365,7 +365,7 @@ export const PROJECTS: ProjectItem[] = [
           alt: "SmartRoute Thu Duc GIS Command Center: real-time corridor monitoring, Level of Service polyline layers, and live traffic telemetry stream",
         },
         caption:
-          "Forecasting Level of Service +15, +30, +60 minutes ahead across 9,841 Ho Chi Minh City corridors.",
+          "Thu Duc GIS Command Center: real-time corridor monitoring, Level of Service polyline layers, and live traffic telemetry across 9,841 road segments.",
       },
       {
         type: "text",
@@ -379,25 +379,25 @@ export const PROJECTS: ProjectItem[] = [
       {
         type: "split5050",
         left: {
-          imageSrc: "/media/projects/smartroute-route-forecast-43.jpg",
-          alt: "SmartRoute route comparison and +30 min forecast horizon evaluating Hanoi Highway vs Ring Road 2 via Kha Van Can",
+          imageSrc: "/media/projects/smartroute-ablation-43.jpg",
+          alt: "SmartRoute ablation benchmark from IEEE report showing test accuracy jumping from 24.6% baseline to 97.78% across 23 engineered features",
         },
         right: {
-          imageSrc: "/media/projects/smartroute-ablation-43.jpg",
-          alt: "SmartRoute ablation benchmark from IEEE report showing XGBoost accuracy jumping from 24.6% baseline to 97.78% across 23 engineered features",
+          imageSrc: "/media/projects/smartroute-features-43.jpg",
+          alt: "Top 15 feature importance chart highlighting imputed velocity, minute of day, night indicator, and lag_1 driving SmartRoute XGBoost predictions",
         },
       },
       {
         type: "imageText",
         media: {
-          imageSrc: "/media/projects/smartroute-qwen-assistant-43.jpg",
-          alt: "SmartRoute Qwen Traffic Assistant answering natural language inquiries on Vo Van Ngan congestion and alternative routing via Kha Van Can",
+          imageSrc: "/media/projects/smartroute-route-forecast-43.jpg",
+          alt: "SmartRoute route comparison and +30 min forecast horizon evaluating Hanoi Highway vs Ring Road 2 via Kha Van Can to bypass peak congestion",
         },
         align: "left",
-        heading: "Feature Discipline Over Stack Hype",
+        heading: "Feature Discipline and Predictive Routing",
         paragraphs: [
-          "We kept only what we could verify. Missing speeds were imputed by street-type median, then 23 features—temporal rhythm, spatial context, six autoregressive lags, rolling statistics, and historical means—fed XGBoost on a strict temporal split: training through 31/03/2021, validation on 01–14/04, and testing from 15/04 onward.",
-          "A nine-endpoint Next.js 15 BFF fronts GraphHopper, Photon, TomTom, and a FastAPI XGBoost service that falls back to a heuristic where history is thin. MapLibre GL draws viewport-bounded segments as one WebGL layer; long routes sample 48, 120, or 240 segments by distance; departures are scored as duration × 0.6 + congestion × 0.25 + risk × 0.15; and 30-second, 90-second, and five-minute caches shield every upstream call.",
+          "We kept only what we could verify. Missing speeds were imputed by street-type median, then 23 features—temporal rhythm, spatial context, six autoregressive lags, rolling statistics, and historical means—fed XGBoost on a strict temporal split: training through 31/03/2021, validation on 01–14/04, and testing from 15/04 onward. Rolling features alone lifted accuracy from 43.4% to 95.8%, and the full model reached 97.78% on the temporal test set (96.62% Macro F1), holding 98.67% on unseen road segments.",
+          "Departures are scored as duration × 0.6 + congestion × 0.25 + risk × 0.15. When a commuter plots VNU to Vo Van Ngan during evening rush, the +30 min forecast horizon detects that Hanoi Highway will degrade to LOS D (heavy slowdown with +8.5m delay). The engine immediately recommends diverting via Ring Road 2 and Kha Van Can (LOS B free-flow), dodging three extended signal cycles, lowering risk by 65%, and saving 8 to 10 minutes.",
         ],
       },
       {
@@ -407,17 +407,16 @@ export const PROJECTS: ProjectItem[] = [
           alt: "SmartRoute live TomTom telemetry feed tracking bottlenecks across Vo Van Ngan, Cat Lai Port, and Hanoi Highway with speed drop metrics",
         },
         right: {
-          imageSrc: "/media/projects/smartroute-features-43.jpg",
-          alt: "Top 15 feature importance chart highlighting imputed velocity, minute of day, night indicator, and lag_1 driving SmartRoute XGBoost predictions",
+          imageSrc: "/media/projects/smartroute-qwen-assistant-43.jpg",
+          alt: "SmartRoute Qwen Traffic Assistant answering natural language inquiries on Vo Van Ngan congestion and alternative routing via Kha Van Can",
         },
       },
       {
         type: "text",
-        heading: "Ablation Proof, Then a Live Rebuild",
+        heading: "Real-Time Telemetry and Conversational Guidance",
         paragraphs: [
-          "Five ablation runs told a clear story: rolling features alone lifted accuracy from 43.4% to 95.8%, and the full model reached 97.78% on the temporal test set (96.62% Macro F1). On 5,833 rows from segments it had never seen, XGBoost still held 98.67%, while a comparison LSTM collapsed to 60.19%.",
-          "All 9,841 trained corridors render at 60 FPS, and an eight-intent Vietnamese assistant on OpenRouter's Qwen can set routes, departure times, and map views directly from chat. The work earned 3rd Place on the National Track alongside an IEEE-format student paper.",
-          "In 11/2026, eight of my commits turned the companion webdev-traffic-AI repository into a unified Thu Duc GIS command center: React 19.3 and Leaflet over FastAPI WebSockets, TomTom live flow, incidents, and dynamic route navigation, a consolidated 15-minute scraper spending 960 calls a day, and 29 passing pytest unit tests.",
+          "In 11/2026, eight of my commits turned the companion webdev-traffic-AI repository into a unified Thu Duc GIS command center over FastAPI WebSockets. A consolidated 15-minute scraper queries TomTom live flow and incident feeds in batch—spending only 960 calls a day to stay well clear of the 2,500 free-tier ceiling—and streams real-time speed drops (such as -38.5% at Cat Lai Port and -67% at central Vo Van Ngan) directly into the routing cache.",
+          "Rather than forcing drivers to decipher crowded map layers while in motion, an eight-intent Vietnamese assistant powered by Qwen on OpenRouter provides natural-language guidance. Asking 'Đường Võ Văn Ngân 30 phút nữa có kẹt không?' triggers an instant forecast lookup, reports the expected LOS D delay, and renders a one-tap alternative detour directly on the interactive map canvas.",
         ],
       },
       {
