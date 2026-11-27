@@ -361,9 +361,8 @@ export const PROJECTS: ProjectItem[] = [
       {
         type: "fullscreen169",
         media: {
-          imageSrc: "/media/projects/wide-01.jpg",
-          videoSrc: "/media/videos/project-01.webm",
-          alt: "Nocturnal aerial panorama of sweeping amber highway arteries curving through an illuminated city grid, representing SmartRoute forecasting across 9,841 Ho Chi Minh City road segments",
+          imageSrc: "/media/projects/smartroute-gis-command-169.jpg",
+          alt: "SmartRoute Thu Duc GIS Command Center: real-time corridor monitoring, Level of Service polyline layers, and live traffic telemetry stream",
         },
         caption:
           "Forecasting Level of Service +15, +30, +60 minutes ahead across 9,841 Ho Chi Minh City corridors.",
@@ -380,8 +379,8 @@ export const PROJECTS: ProjectItem[] = [
       {
         type: "split5050",
         left: {
-          imageSrc: "/media/projects/project-01.jpg",
-          alt: "Twilight river bridges traced by continuous long-exposure amber traffic light ribbons, framing SmartRoute corridor-level transit flow",
+          imageSrc: "/media/projects/smartroute-route-forecast-43.jpg",
+          alt: "SmartRoute route comparison and +30 min forecast horizon evaluating Hanoi Highway vs Ring Road 2 via Kha Van Can",
         },
         right: {
           imageSrc: "/media/projects/smartroute-ablation-43.jpg",
@@ -391,8 +390,8 @@ export const PROJECTS: ProjectItem[] = [
       {
         type: "imageText",
         media: {
-          imageSrc: "/media/projects/project-01-detail.jpg",
-          alt: "Rain-slick night pavement mirroring amber traffic reflections in crisp puddle ripples, illustrating SmartRoute viewport-bounded rendering and sub-2ms XGBoost inference",
+          imageSrc: "/media/projects/smartroute-qwen-assistant-43.jpg",
+          alt: "SmartRoute Qwen Traffic Assistant answering natural language inquiries on Vo Van Ngan congestion and alternative routing via Kha Van Can",
         },
         align: "left",
         heading: "Feature Discipline Over Stack Hype",
@@ -404,12 +403,12 @@ export const PROJECTS: ProjectItem[] = [
       {
         type: "split5050",
         left: {
-          imageSrc: "/media/projects/smartroute-features-43.jpg",
-          alt: "Top 15 feature importance chart highlighting imputed velocity, minute of day, night indicator, and lag_1 driving SmartRoute XGBoost predictions",
+          imageSrc: "/media/projects/smartroute-tomtom-incidents-43.jpg",
+          alt: "SmartRoute live TomTom telemetry feed tracking bottlenecks across Vo Van Ngan, Cat Lai Port, and Hanoi Highway with speed drop metrics",
         },
         right: {
-          imageSrc: "/media/projects/smartroute-confusion-43.jpg",
-          alt: "Normalized confusion matrix for SmartRoute XGBoost Level of Service classification from LOS A to LOS F on the temporal test set",
+          imageSrc: "/media/projects/smartroute-features-43.jpg",
+          alt: "Top 15 feature importance chart highlighting imputed velocity, minute of day, night indicator, and lag_1 driving SmartRoute XGBoost predictions",
         },
       },
       {
@@ -426,16 +425,16 @@ export const PROJECTS: ProjectItem[] = [
         darkSurface: true,
         screens: [
           {
-            imageSrc: "/media/projects/mobile-smartroute-a.jpg",
-            alt: "SmartRoute mobile research plate pairing the 23-feature ablation curve and feature-group accuracy gains",
+            imageSrc: "/media/projects/mobile-smartroute-map.jpg",
+            alt: "SmartRoute mobile responsive map view displaying Thu Duc road network colored by Level of Service A–F",
           },
           {
-            imageSrc: "/media/projects/mobile-smartroute-b.jpg",
-            alt: "SmartRoute mobile corridor study pairing elevated Ho Chi Minh City traffic arteries with top feature importances",
+            imageSrc: "/media/projects/mobile-smartroute-nav.jpg",
+            alt: "SmartRoute mobile navigation drawer showing VNU to Vo Van Ngan route options with +30 min forecast slider",
           },
           {
-            imageSrc: "/media/projects/mobile-smartroute-c.jpg",
-            alt: "SmartRoute mobile evaluation plate showing raw vs normalized LOS A–F confusion matrices",
+            imageSrc: "/media/projects/mobile-smartroute-ai.jpg",
+            alt: "SmartRoute mobile Qwen AI conversational assistant providing natural-language congestion predictions",
           },
         ],
       },
