@@ -348,13 +348,12 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     layoutStyle: 1,
     primaryMedia: {
-      imageSrc: "/media/projects/project-01.jpg",
-      alt: "Elevated twilight river bridges carrying luminous long-exposure amber traffic light ribbons across dark water, an editorial metaphor for SmartRoute urban transit forecasting",
+      imageSrc: "/media/projects/smartroute-route-forecast-43.jpg",
+      alt: "SmartRoute route comparison and +30 min forecast horizon evaluating Hanoi Highway vs Ring Road 2 via Kha Van Can",
     },
     secondaryMedia: {
-      imageSrc: "/media/projects/project-01-detail.jpg",
-      videoSrc: "/media/videos/project-01.webm",
-      alt: "Low-angle macro study of rain-slick nocturnal asphalt reflecting glowing amber vehicle lights in wet ripples, evoking SmartRoute corridor-level congestion forecasting",
+      imageSrc: "/media/projects/smartroute-qwen-assistant-43.jpg",
+      alt: "SmartRoute Qwen Traffic Assistant answering natural language inquiries on Vo Van Ngan congestion and alternative routing via Kha Van Can",
     },
     delaySecondary: 0.35,
     caseStudyBlocks: [
