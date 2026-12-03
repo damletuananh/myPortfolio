@@ -4,7 +4,7 @@ import { AboutBlocks } from "@/components/sections/AboutBlocks";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The story of Dam Le Tuan Anh—from dissecting web templates after lockdown and pivoting for university doors, to three SEAL hackathons, community classrooms, and System Thinking.",
+    "The story of Dam Le Tuan Anh—from teaching himself web design after lockdown and co-founding his high school STEM club, to hackathons, community volunteering, and System Thinking.",
 };
 
 export default function AboutPage() {

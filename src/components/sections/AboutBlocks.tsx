@@ -405,7 +405,7 @@ export function AboutBlocks() {
                 <span>Capability</span>
               </div>
               <div className="col">
-                <span>Engineering Focus</span>
+                <span>Focus Area</span>
               </div>
             </div>
             <div className="divider" aria-hidden="true" />

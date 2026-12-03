@@ -93,16 +93,16 @@ export function ClientsBlock() {
           </div>
           <div className="col">
             <p className="text">
-              Since post-lockdown nights pulling templates apart in 2022, quiet
-              curiosity has grown into national podiums, mentored research, and
+              Since teaching myself webpages after the 2022 lockdown, late-night
+              curiosity has grown into national podiums, student mentorship, and
               community classrooms.
             </p>
           </div>
           <div className="col">
             <p className="text">
-              Each milestone pairs calm system architecture — Next.js,
-              TypeScript, Java, FastAPI, and pgvector RAG — with tactile
-              interfaces built to outlast the demo.
+              Whether it is a live city traffic map, a safe teen guidance app, or
+              an interactive booking platform, each build puts real people and
+              steady reliability first.
             </p>
           </div>
           <div className="col">

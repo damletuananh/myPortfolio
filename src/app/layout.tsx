@@ -28,11 +28,11 @@ const errorDisplayFont = Syne({
 
 export const metadata: Metadata = {
   title: {
-    default: "Dam Le Tuan Anh — Full-Stack Developer & System Thinker",
+    default: "Dam Le Tuan Anh — Software Builder & System Thinker",
     template: "%s — Dam Le Tuan Anh",
   },
   description:
-    "Full-Stack Developer & Software Engineering student at FPT University Ho Chi Minh City—moving from hackathon speed toward calm, resilient systems, grounded RAG architectures, and tactile WebGL craft.",
+    "Software Engineering student at FPT University Ho Chi Minh City—building clear, reliable web products, practical AI tools, and thoughtful software meant to last.",
   icons: {
     icon: [
       { url: "/favicons/frame-0.png", type: "image/png" },

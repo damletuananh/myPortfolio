@@ -4,7 +4,7 @@ import { WorkCatalogBlock } from "@/components/sections/WorkCatalogBlock";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Six real systems built by Dam Le Tuan Anh: sub-2ms Ho Chi Minh City traffic maps, schema-locked AI QA, empathetic health RAG, charity playrooms, full-stack logistics, and O(1) canvas engines.",
+    "Six real-world software projects by Dam Le Tuan Anh: traffic jam forecasting maps, automated website QA, volunteer AI games for kids, youth health mentoring, 3D self-storage booking, and a reliable Undo/Redo drawing board.",
 };
 
 export default function WorkPage() {

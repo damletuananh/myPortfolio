@@ -244,7 +244,7 @@ export function WorkFeaturedBlock() {
                   </div>
                   <div className="midNoteAction">
                     <TransitionLink href="/about" className="textLink">
-                      Read milestones &amp; craft
+                      Read my story &amp; milestones
                     </TransitionLink>
                   </div>
                 </div>
