@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, DM_Sans, Syne } from "next/font/google";
 import "./globals.css";
-import AppShell from "@/components/providers/AppShell";
+import { AppShell } from "@/components/layout";
 
 const displayFont = Barlow_Condensed({
   subsets: ["latin"],
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s — Dam Le Tuan Anh",
   },
   description:
-    "Software Engineering student at FPT University Ho Chi Minh City—building clear, reliable web products, practical AI tools, and thoughtful software meant to last.",
+    "Software Engineering student at FPT University in Ho Chi Minh City. I build web apps, practical AI tools, and systems easy to maintain over time.",
   icons: {
     icon: [
       { url: "/favicons/frame-0.png", type: "image/png" },

@@ -1,6 +1,8 @@
-import { HomeHeaderBlock } from "@/components/sections/HomeHeaderBlock";
-import { WorkFeaturedBlock } from "@/components/sections/WorkFeaturedBlock";
-import { ClientsBlock } from "@/components/sections/ClientsBlock";
+import {
+  HomeHeaderBlock,
+  WorkFeaturedBlock,
+  ClientsBlock,
+} from "@/features/home";
 
 export default function HomePage() {
   return (

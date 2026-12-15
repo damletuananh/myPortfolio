@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Layout Wrappers & Inline-Block Whitespace Protection
+   ========================================================================== */
+
+.contentWrapper {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2.5vw;
+}
+
+.contentWrapper.small {
+  padding: 0 10.5vw;
+}
+
+.contentWrapper.smaller {
+  padding: 0 25vw;
+}
+
+@media (max-width: 1080px) {
+  .contentWrapper {
+    padding: 0 3.704vw;
+  }
+
+  .contentWrapper.small,
+  .contentWrapper.smaller {
+    padding: 0 14.815vw;
+  }
+}
+
+@media (max-width: 580px) {
+  .contentWrapper,
+  .contentWrapper.small,
+  .contentWrapper.smaller {
+    padding: 0 5.172vw;
+  }
+}
+
+/* Zero-specificity multi-column whitespace neutralization for JSX inline-block layouts */
+:where(
+  .headerBar .contentWrapper,
+  .workFeaturedBlock .intro,
+  .workFeaturedBlock .items,
+  .workFeaturedBlock .canvasWrappers,
+  .workFeaturedBlock .buttons,
+  .workFeaturedBlock .titleWrapper,
+  .workBlock .items,
+  .workBlock .clients,
+  .workBlock .clients .client,
+  .workBlock .clients .client .type,
+  .workBlock .titleWrapper,
+  .itemIntro,
+  .clientsBlock .intro,
+  .clientsBlock .textColumns,
+  .servicesBlock .tableHeader .cols,
+  .servicesBlock .services .service,
+  .timelineBlock .tableHeader .cols,
+  .timelineBlock .timelines .timelineItem,
+  .awwwardsBlock .cols,
+  .contactBlock .cols,
+  .projectHeaderBlock .tags,
+  .projectHeaderBlock .projectInfo,
+  .projectHeaderBlock .projectInfo .info,
+  .projectImageTextBlock .cols,
+  .project5050Block .cols,
+  .projectMobileBlock .cols,
+  .projectAwardsBlock .cols,
+  .projectAwardsBlock .award,
+  footer .textColumns,
+  footer .copyFooter
+) {
+  font-size: 0;
+}
+
+:where(
+  .headerBar .contentWrapper,
+  .workFeaturedBlock .intro,
+  .workFeaturedBlock .items,
+  .workFeaturedBlock .canvasWrappers,
+  .workFeaturedBlock .buttons,
+  .workFeaturedBlock .titleWrapper,
+  .workBlock .items,
+  .workBlock .clients,
+  .workBlock .clients .client,
+  .workBlock .clients .client .type,
+  .workBlock .titleWrapper,
+  .itemIntro,
+  .clientsBlock .intro,
+  .clientsBlock .textColumns,
+  .servicesBlock .tableHeader .cols,
+  .servicesBlock .services .service,
+  .timelineBlock .tableHeader .cols,
+  .timelineBlock .timelines .timelineItem,
+  .awwwardsBlock .cols,
+  .contactBlock .cols,
+  .projectHeaderBlock .tags,
+  .projectHeaderBlock .projectInfo,
+  .projectHeaderBlock .projectInfo .info,
+  .projectImageTextBlock .cols,
+  .project5050Block .cols,
+  .projectMobileBlock .cols,
+  .projectAwardsBlock .cols,
+  .projectAwardsBlock .award,
+  footer .textColumns,
+  footer .copyFooter
+) > * {
+  font-size: var(--body-size);
+}
+

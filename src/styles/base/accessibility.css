@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Keyboard Accessibility — :focus-visible Outlines
+   ========================================================================== */
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+form .field input:focus-visible,
+form .field textarea:focus-visible {
+  outline: 2px solid var(--color-accent-light);
+  outline-offset: 3px;
+}
+
+.setPrimaryBackground a:focus-visible,
+.setPrimaryBackground button:focus-visible,
+.setPrimaryBackground [tabindex]:focus-visible,
+footer a:focus-visible,
+footer button:focus-visible,
+footer [tabindex]:focus-visible,
+header.secondary a:focus-visible,
+header.secondary button:focus-visible,
+header.scrolled .menuContainer a:focus-visible,
+header.sticky .menuContainer a:focus-visible,
+header.open a:focus-visible,
+header.open button:focus-visible,
+.contactBlock .formWrapper .successMessage a:focus-visible,
+.contactBlock .formWrapper .successMessage button:focus-visible {
+  outline: 2px solid var(--color-accent-dark);
+  outline-offset: 3px;
+}
+

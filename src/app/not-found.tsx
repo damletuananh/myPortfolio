@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { useLenisContext } from "@/components/providers/LenisProvider";
-import { useThemeBackground } from "@/components/providers/ThemeBackgroundProvider";
-import { Marquee } from "@/components/motion/Marquee";
-import { ActionButton } from "@/components/motion/MicroPrimitives";
+import {
+  useLenisContext,
+  useThemeBackground,
+} from "@/components/providers";
+import { Marquee } from "@/components/motion";
+import { ActionButton } from "@/components/ui";
 
 function ErrorRows() {
   return (

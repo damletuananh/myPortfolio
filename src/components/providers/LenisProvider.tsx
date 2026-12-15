@@ -122,7 +122,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
         applyScrollLockDom(false);
         instance.start();
         setIsScrollLocked(false);
-      }, 900);
+      }, 750);
     }
 
     const initRaf = window.requestAnimationFrame(() => {

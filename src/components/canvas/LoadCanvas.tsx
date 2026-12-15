@@ -8,7 +8,7 @@ import {
   CurtainController,
   CurtainVariant,
   useTransitionNav,
-} from "@/components/providers/TransitionProvider";
+} from "@/components/providers";
 
 const VERTEX_SHADER = `
   void main() {

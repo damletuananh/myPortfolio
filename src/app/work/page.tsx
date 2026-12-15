@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { WorkCatalogBlock } from "@/components/sections/WorkCatalogBlock";
+import { WorkCatalogBlock } from "@/features/work";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Six real-world software projects by Dam Le Tuan Anh: traffic jam forecasting maps, automated website QA, volunteer AI games for kids, youth health mentoring, 3D self-storage booking, and a reliable Undo/Redo drawing board.",
+    "Six software projects by Dam Le Tuan Anh: Ho Chi Minh City traffic forecasts, automated visual website QA, volunteer AI games for kids, youth health mentoring, 3D storage booking, and a reliable Undo/Redo canvas.",
 };
 
 export default function WorkPage() {

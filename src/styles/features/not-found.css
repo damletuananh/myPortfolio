@@ -1,0 +1,285 @@
+/* ==========================================================================
+   404 Not Found Route — .errorBlock & Z-Sandwich
+   ========================================================================== */
+
+html.notFoundViewportLock,
+html.notFoundViewportLock body {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+}
+
+html.notFoundViewportLock .backgroundContainer {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+}
+
+html.notFoundViewportLock .backgroundContainer .backgrounds {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+}
+
+html.notFoundViewportLock .backgroundContainer .backgrounds .primaryBackground.full {
+  min-height: 100dvh !important;
+}
+
+html.notFoundViewportLock #pageContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
+
+html.notFoundViewportLock #pageContainer > main,
+html.notFoundViewportLock #swup {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+html.notFoundViewportLock #pageContainer .blocks.primaryBackgroundFull {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+html.notFoundViewportLock .errorBlock,
+.errorBlock {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 0 !important;
+  margin: 0 !important;
+  overflow: hidden;
+}
+
+.errorBlock .errorCanvasTriggerHost {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: block;
+}
+
+/* Both #error-canvas-clone-slot and .errorBlock top-align .copyErrorContent from y=0 for 0px Z-sandwich drift */
+.copyErrorContent {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  display: block;
+  padding: min(2.8vw, 3.8dvh) 1.5vw 0;
+}
+
+.errorCanvasContainer .copyErrorContent {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.copyErrorContent .backgroundTitle {
+  position: relative;
+  width: 100%;
+}
+
+.copyErrorContent .backgroundTitle .errorTitle {
+  font-family: var(--font-error-display), "Syne", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  font-size: min(11vw, 19.6dvh);
+  line-height: 0.9;
+  color: var(--color-ghost);
+  text-align: center;
+}
+
+.copyErrorContent .backgroundTitle .errorTitle .row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(11.4vw, 15.9dvh);
+  line-height: 0.9;
+  overflow: hidden;
+}
+
+.copyErrorContent .backgroundTitle .errorTitle .row > span {
+  display: inline-block;
+}
+
+.copyErrorContent .tags {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  color: var(--color-canvas);
+  top: 30%;
+  transform: translateY(-50%);
+}
+
+.copyErrorContent .tags.second {
+  top: 70%;
+  transform: translateY(-50%);
+}
+
+.copyErrorContent .tags .plusCross:before,
+.copyErrorContent .tags .plusCross:after {
+  background: var(--color-canvas);
+}
+
+.copyErrorContent .buttonWrapper,
+.copyErrorContent .backgroundTitle .buttonWrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: max-content;
+  text-align: center;
+  margin-top: 0;
+}
+
+.copyErrorContent .buttonWrapper .button {
+  height: 3.25vw;
+  min-width: 13.25vw;
+  padding: 0 2vw;
+  border-radius: 3.25vw;
+  font-size: 0.9375vw;
+  gap: 0.6875vw;
+  white-space: nowrap;
+}
+
+/* Z-Sandwich visibility rules between #pageContainer (z-5) and #error-canvas-clone-slot (z-2) */
+.errorBlock .copyErrorContent .backgroundTitle .errorTitle .row {
+  opacity: 0;
+}
+
+.errorBlock .copyErrorContent .backgroundTitle .errorTitle .row:nth-child(3) {
+  opacity: 1;
+  position: relative;
+  z-index: 3;
+}
+
+.errorBlock .copyErrorContent .tags {
+  display: none;
+}
+
+.errorCanvasContainer .copyErrorContent .backgroundTitle .errorTitle .row {
+  opacity: 1;
+}
+
+.errorCanvasContainer .copyErrorContent .backgroundTitle .errorTitle .row:nth-child(3) {
+  opacity: 0;
+}
+
+.errorCanvasContainer .copyErrorContent .buttonWrapper {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Seamless single-viewport 404 footer */
+html.notFoundViewportLock footer {
+  flex: 0 0 auto;
+  padding: 0 0 min(1.1vw, 1.5dvh);
+  margin-top: 0;
+}
+
+html.notFoundViewportLock footer .copyFooter.smaller {
+  margin-top: 0;
+}
+
+html.notFoundViewportLock footer .copyFooter.smaller .center .drawTextContainer {
+  width: min(10.5vw, 13.5dvh);
+  margin: 0 auto min(0.6vw, 0.8dvh);
+}
+
+html.notFoundViewportLock footer .copyFooter.smaller .center .logo,
+html.notFoundViewportLock footer .copyFooter.smaller .center .MVLogo {
+  width: min(3.2vw, 4.4dvh);
+}
+
+@media (max-width: 1080px) {
+  .copyErrorContent .buttonWrapper .button {
+    height: 4.8vw;
+    min-width: 19.5vw;
+    padding: 0 2.9vw;
+    border-radius: 4.8vw;
+    font-size: 1.38vw;
+    gap: 0.95vw;
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait), (max-width: 580px) {
+  .copyErrorContent {
+    padding: min(17vw, 8.2dvh) 2vw 0;
+  }
+
+  .copyErrorContent .backgroundTitle .errorTitle {
+    font-family: var(--font-display), "Barlow Condensed", sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    font-size: min(26.8vw, 13.4dvh);
+    line-height: 0.9;
+  }
+
+  .copyErrorContent .backgroundTitle .errorTitle .row {
+    height: min(27vw, 13.4dvh);
+    line-height: 0.9;
+  }
+
+  .copyErrorContent .backgroundTitle .errorTitle .row > span {
+    transform: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .copyErrorContent .buttonWrapper .button {
+    height: 9.2vw;
+    min-width: 40vw;
+    padding: 0 5.5vw;
+    border-radius: 9.2vw;
+    font-size: 3.6vw;
+    gap: 1.8vw;
+  }
+
+  html.notFoundViewportLock footer {
+    padding: 0 0 min(3vw, 1.8dvh);
+  }
+
+  html.notFoundViewportLock footer .copyFooter.smaller {
+    margin-top: 0;
+  }
+
+  html.notFoundViewportLock footer .copyFooter.smaller .left,
+  html.notFoundViewportLock footer .copyFooter.smaller .center {
+    margin-bottom: min(2vw, 1.1dvh);
+  }
+
+  html.notFoundViewportLock footer .copyFooter.smaller .right {
+    margin-bottom: 0;
+  }
+
+  html.notFoundViewportLock footer .copyFooter.smaller .center .drawTextContainer {
+    width: min(30vw, 15dvh);
+    margin-bottom: min(1.6vw, 1dvh);
+  }
+
+  html.notFoundViewportLock footer .copyFooter.smaller .center .logo,
+  html.notFoundViewportLock footer .copyFooter.smaller .center .MVLogo {
+    width: min(11vw, 5.2dvh);
+  }
+}
+

@@ -4,13 +4,13 @@ import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import * as THREE from "three";
 import gsap from "gsap";
-import { NOT_FOUND_BIRD_MEDIA } from "@/data/portfolio";
+import { NOT_FOUND_BIRD_MEDIA } from "@/data";
 import {
   MOSAIC_FRAGMENT_SHADER,
   MOSAIC_VERTEX_SHADER,
   bindMosaicHover,
   createMosaicUniforms,
-} from "./PageCanvas";
+} from "@/lib/shaders/mosaic";
 
 function isElementRendered(el: Element): boolean {
   return (

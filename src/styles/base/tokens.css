@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Design System Tokens, Palette & Base Rules
+   3-Breakpoint Fluid Viewport Artboards:
+     Desktop (> 1080px): 1600px artboard (1vw = 16px)
+     Tablet (<= 1080px): 1080px artboard (1vw = 10.8px)
+     Mobile (<= 580px):   580px artboard (1vw = 5.8px)
+   ========================================================================== */
+
+:root {
+  --color-canvas: #E9E5D3;
+  --color-ink: #1A2B1E;
+  --color-accent-dark: #E6C24E;
+  --color-accent-light: #4B692F;
+  --color-ink-soft: #233828;
+  --color-ghost: #2E4A35;
+  --color-deep: #0F1A12;
+  --color-surface-light: #F7F4EA;
+  --color-button-accent-ink: #152318;
+  --color-error: #B33B26;
+  --color-pill-bg: rgb(26 43 30 / 0.86);
+  --color-placeholder: rgb(26 43 30 / 0.05);
+  --shadow-tooltip: 0 0.3125vw 0.3125vw rgb(15 26 18 / 0.14);
+  --body-size: 0.875vw;
+  --body-lh: 1.125vw;
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --shadow-tooltip: 0 0.463vw 0.463vw rgb(15 26 18 / 0.14);
+    --body-size: 1.296vw;
+    --body-lh: 1.667vw;
+  }
+}
+
+@media (max-width: 580px) {
+  :root {
+    --shadow-tooltip: 0 0.862vw 0.862vw rgb(15 26 18 / 0.14);
+    --body-size: 3.448vw;
+    --body-lh: 4.138vw;
+  }
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans), "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    font-size: var(--body-size);
+    line-height: var(--body-lh);
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-accent-dark);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent-dark);
+  border-radius: 3px;
+}
+
+/* Scroll & Transition State Locks */
+html.stopScroll,
+html.stopScroll body,
+html.overflow,
+body.overflow,
+html.overflowMenu,
+body.overflowMenu {
+  overflow: hidden;
+}
+
+html.overflow *,
+body.overflow * {
+  pointer-events: none !important;
+}
+
+html.is-changing {
+  pointer-events: none;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+

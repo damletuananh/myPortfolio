@@ -208,7 +208,7 @@ export function ThemeBackgroundProvider({
       touchMedia.addListener(syncTouchClass);
     }
 
-    const revealDelay = window.location.pathname === "/" ? 2900 : 900;
+    const revealDelay = window.location.pathname === "/" ? 1400 : 600;
     const bgTimer = window.setTimeout(() => {
       setIsBgInview(true);
     }, revealDelay);

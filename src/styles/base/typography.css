@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Typography System
+   ========================================================================== */
+
+.font-display {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+}
+
+.font-sans-custom {
+  font-family: var(--font-sans), "DM Sans", sans-serif;
+}
+
+.hugeTitle {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 16.25vw;
+  line-height: 0.78;
+  letter-spacing: -0.01em;
+}
+
+.hugeTitle .row {
+  display: block;
+  white-space: nowrap;
+  padding: 0 0.625vw;
+  width: calc(100% + 1.25vw);
+  margin-left: -0.625vw;
+  overflow: hidden;
+}
+
+.hugeTitle .row .line {
+  display: inline-block;
+  margin-top: 0.875vw;
+  transform-origin: left bottom;
+  will-change: transform;
+}
+
+.bigTitle {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 10vw;
+  line-height: 7.5vw;
+  letter-spacing: -0.01em;
+}
+
+.normalTitle {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 4.375vw;
+  line-height: 3.5vw;
+}
+
+.normalTitle .line {
+  display: flex !important;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 0 0.625vw;
+  margin-left: -0.625vw;
+  width: calc(100% + 1.25vw);
+}
+
+.wordWrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.wordWrap .word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.quoteTitle {
+  font-family: var(--font-sans), "DM Sans", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 2.25vw;
+  line-height: 1;
+}
+
+.textTitle {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-weight: 400;
+  font-size: 2vw;
+  line-height: 1.22;
+}
+
+.smallTitle {
+  font-family: var(--font-sans), "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 0.875vw;
+  line-height: 1.125vw;
+  margin-bottom: 1.25vw;
+}
+
+.text {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+.text p {
+  font-size: inherit;
+  line-height: inherit;
+  margin-bottom: 1.125vw;
+}
+
+.text p:last-child {
+  margin-bottom: 0;
+}
+
+.text p a {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.setPrimaryBackground .text p a {
+  color: var(--color-accent-dark);
+}
+
+.text.justify {
+  text-align: justify;
+}
+
+@media (max-width: 1080px) {
+  .hugeTitle .row {
+    padding: 0 0.926vw;
+    width: calc(100% + 1.852vw);
+    margin-left: -0.926vw;
+  }
+
+  .hugeTitle .row .line {
+    margin-top: 0.74074074vw;
+  }
+
+  .bigTitle {
+    font-size: 14.815vw;
+    line-height: 11.111vw;
+  }
+
+  .normalTitle {
+    font-size: 4.63vw;
+    line-height: 3.704vw;
+  }
+
+  .normalTitle .line {
+    padding: 0 0.926vw;
+    margin-left: -0.926vw;
+    width: calc(100% + 1.852vw);
+  }
+
+  .quoteTitle {
+    font-size: 3.333vw;
+  }
+
+  .textTitle {
+    font-size: 2.963vw;
+  }
+
+  .smallTitle {
+    font-size: 1.296vw;
+    line-height: 1.667vw;
+    margin-bottom: 1.852vw;
+  }
+
+  .text p {
+    margin-bottom: 1.667vw;
+  }
+}
+
+@media (max-width: 580px) {
+  .hugeTitle {
+    line-height: 0.86;
+  }
+
+  .hugeTitle .row {
+    padding: 0 1.724vw 0.06em;
+    width: calc(100% + 3.448vw);
+    margin-left: -1.724vw;
+  }
+
+  .hugeTitle .row .line {
+    margin-top: 0.69vw;
+  }
+
+  .hugeTitle .row .lineInner {
+    padding-bottom: 0.06em;
+  }
+
+  .bigTitle {
+    font-size: 15.517vw;
+    line-height: 13.4vw;
+  }
+
+  .normalTitle {
+    font-size: 8.621vw;
+    line-height: 6.897vw;
+  }
+
+  .normalTitle .line {
+    padding: 0 1.724vw;
+    margin-left: -1.724vw;
+    width: calc(100% + 3.448vw);
+  }
+
+  .quoteTitle {
+    font-size: 6.207vw;
+  }
+
+  .textTitle {
+    font-size: 5.517vw;
+  }
+
+  .smallTitle {
+    font-size: 3.448vw;
+    line-height: 4.138vw;
+    margin-bottom: 3.448vw;
+  }
+
+  .text p {
+    margin-bottom: 3.448vw;
+  }
+
+  html .text.justify {
+    text-align: left;
+  }
+}
+

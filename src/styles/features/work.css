@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Work Route (/work) — .workBlock
+   ========================================================================== */
+
+.workBlock {
+  opacity: 1;
+}
+
+.workBlock .intro {
+  text-align: center;
+  margin-bottom: 5vw;
+}
+
+.workBlock .items {
+  width: calc(100% + 1vw);
+  margin-left: -0.5vw;
+}
+
+.workBlock .items .item {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(33.3333% - 1vw);
+  margin: 0 0.5vw 5vw;
+}
+
+.workBlock .items.featured .item {
+  width: calc(50% - 1vw);
+  margin: 0 0.5vw 10vw;
+}
+
+.workBlock .items .item .canvasContainer {
+  width: 100%;
+  height: 23.25vw;
+}
+
+.workBlock .items.featured .item .canvasContainer {
+  height: 35.25vw;
+}
+
+/* .workBlock .itemIntro widths */
+.workBlock .itemIntro.style-1 .part:nth-child(1),
+.workBlock .itemIntro.style-1 .part:nth-child(2),
+.workBlock .itemIntro.style-1 .part:nth-child(4),
+.workBlock .itemIntro.style-1 .part:nth-child(5) { width: 8vw; }
+.workBlock .itemIntro.style-1 .part:nth-child(3) { width: 15vw; text-align: center; }
+
+.workBlock .itemIntro.style-2 .part:nth-child(1),
+.workBlock .itemIntro.style-3 .part:nth-child(1) { width: 16vw; }
+.workBlock .itemIntro.style-2 .part:nth-child(2),
+.workBlock .itemIntro.style-3 .part:nth-child(2) { width: 15vw; text-align: center; }
+.workBlock .itemIntro.style-2 .part:nth-child(3),
+.workBlock .itemIntro.style-3 .part:nth-child(3) { width: 16vw; text-align: right; }
+
+.workBlock .itemIntro.style-4 .part:nth-child(1) { width: 8vw; }
+.workBlock .itemIntro.style-4 .part:nth-child(2) { width: 16vw; }
+.workBlock .itemIntro.style-4 .part:nth-child(3) { width: 15vw; text-align: center; }
+.workBlock .itemIntro.style-4 .part:nth-child(4) { width: 8vw; text-align: right; }
+
+.workBlock .itemIntro.style-5 .part:nth-child(1) { width: 8vw; }
+.workBlock .itemIntro.style-5 .part:nth-child(2) { width: 15vw; }
+.workBlock .itemIntro.style-5 .part:nth-child(3) { width: 16vw; text-align: center; }
+.workBlock .itemIntro.style-5 .part:nth-child(4) { width: 8vw; text-align: right; }
+
+.workBlock .itemIntro.style-6 .part:nth-child(1) { width: 8vw; }
+.workBlock .itemIntro.style-6 .part:nth-child(2) { width: 15vw; text-align: center; }
+.workBlock .itemIntro.style-6 .part:nth-child(3) { width: 8vw; text-align: right; }
+
+/* Regular 3-up item cards scale style-1/4/5 cleanly when inside non-featured .items */
+.workBlock .items:not(.featured) .itemIntro:not(.resp) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.workBlock .items:not(.featured) .itemIntro:not(.resp) .part {
+  width: auto !important;
+}
+
+/* 2-Column Client Directory Table on /work */
+.workBlock .clients {
+  width: calc(100% + 1vw);
+  margin: 5vw 0 0 -0.5vw;
+}
+
+.workBlock .clients .col {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(50% - 1vw);
+  margin: 0 0.5vw;
+  border-top: 1px solid var(--color-ink);
+}
+
+.workBlock .clients .client {
+  position: relative;
+  display: block;
+  padding: 1.375vw 0 1.25vw;
+  border-bottom: 1px solid var(--color-ink);
+  overflow: hidden;
+  z-index: 1;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    color 0.3s 0s ease-out,
+    opacity 0.5s calc(var(--stagger-i, 0) * 0.045s + 0.12s) ease-out,
+    transform 0.5s calc(var(--stagger-i, 0) * 0.045s + 0.12s) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workBlock .clients.inview .client {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.workBlock .clients .client:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0;
+  background: var(--color-ink);
+  z-index: -1;
+  transition: height 0.35s ease-out;
+}
+
+html:not(.touch) .workBlock .clients .client:hover {
+  color: var(--color-surface-light);
+}
+
+html:not(.touch) .workBlock .clients .client:hover:before {
+  height: 100%;
+}
+
+.workBlock .clients .client .clientTitle,
+.workBlock .clients .client .type,
+.workBlock .clients .client .year {
+  display: inline-block;
+  vertical-align: middle;
+  transition: padding 0.3s ease-out;
+}
+
+.workBlock .clients .client .clientTitle {
+  width: 16vw;
+}
+
+html:not(.touch) .workBlock .clients .client:hover .clientTitle {
+  padding-left: 1vw;
+}
+
+.workBlock .clients .client .type {
+  width: 23vw;
+  text-align: center;
+}
+
+.workBlock .clients .client .type svg {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.125vw;
+  height: 1.125vw;
+  stroke: currentColor;
+}
+
+.workBlock .clients .client .year {
+  width: 8vw;
+  text-align: right;
+}
+
+html:not(.touch) .workBlock .clients .client:hover .year {
+  padding-right: 1vw;
+}
+
+@media (max-width: 1080px) {
+  .workBlock .intro {
+    margin-bottom: 7.407vw;
+  }
+
+  .workBlock .items {
+    width: calc(100% + 2.963vw);
+    margin-left: -1.481vw;
+  }
+
+  .workBlock .items .item,
+  .workBlock .items.featured .item {
+    width: calc(50% - 2.963vw);
+    margin: 0 1.481vw 7.407vw;
+  }
+
+  .workBlock .items .item .canvasContainer,
+  .workBlock .items.featured .item .canvasContainer {
+    height: 36.389vw;
+  }
+
+  .workBlock .itemIntro.style-1 .part { width: 20% !important; }
+  .workBlock .itemIntro.style-4 .part,
+  .workBlock .itemIntro.style-5 .part { width: 25% !important; }
+  .workBlock .itemIntro.style-2 .part,
+  .workBlock .itemIntro.style-3 .part,
+  .workBlock .itemIntro.style-6 .part { width: 33.3333% !important; }
+
+  .workBlock .clients {
+    width: calc(100% + 2.963vw);
+    margin-left: -1.481vw;
+  }
+
+  .workBlock .clients .col {
+    width: calc(50% - 2.963vw);
+    margin: 0 1.481vw;
+  }
+
+  .workBlock .clients .client {
+    font-size: 1.111vw;
+    padding: 2.037vw 0 1.852vw;
+  }
+
+  .workBlock .clients .client .clientTitle { width: 40%; }
+  .workBlock .clients .client .type { width: 40%; }
+  .workBlock .clients .client .year { width: 20%; }
+
+  html:not(.touch) .workBlock .clients .client:hover .clientTitle {
+    padding-left: 1.481vw;
+  }
+
+  html:not(.touch) .workBlock .clients .client:hover .year {
+    padding-right: 1.481vw;
+  }
+}
+
+@media (max-width: 580px) {
+  .workBlock .intro {
+    margin-bottom: 10.345vw;
+  }
+
+  .workBlock .items {
+    width: calc(100% + 2.759vw);
+    margin-left: -1.379vw;
+  }
+
+  .workBlock .items .item,
+  .workBlock .items.featured .item {
+    width: calc(100% - 2.759vw);
+    margin: 0 1.379vw 17.241vw;
+  }
+
+  .workBlock .items .item .canvasContainer,
+  .workBlock .items.featured .item .canvasContainer {
+    height: 71.724vw;
+  }
+
+  .workBlock .clients {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .workBlock .clients .col {
+    width: 100%;
+    margin: 0;
+  }
+
+  .workBlock .clients .col:first-child .client:last-child {
+    border-bottom: none;
+  }
+
+  .workBlock .clients .client {
+    font-size: 3.448vw;
+    padding: 4.138vw 0;
+  }
+
+  .workBlock .clients .client .type svg {
+    width: 3.448vw;
+    height: 3.448vw;
+  }
+}
+

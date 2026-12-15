@@ -1,0 +1,779 @@
+/* ==========================================================================
+   Shared Interactive Primitives & SVG Icon Sizing
+   ========================================================================== */
+
+/* Marquee */
+.marqueeWrapper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee {
+  white-space: nowrap;
+  display: block;
+  overflow: hidden;
+}
+
+.marqueeScroll {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marquee .itemsContainer {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+/* LineAnim */
+.lineAnim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0.875vw;
+  opacity: 0;
+  transition: opacity 0.3s 0.3s ease-out;
+}
+
+.lineAnim.inview {
+  opacity: 1;
+}
+
+.lineAnim .innerLine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-ink);
+  will-change: transform, height;
+  animation: line 2s infinite linear;
+}
+
+.setPrimaryBackground .lineAnim .innerLine,
+.lineAnim.secondary .innerLine {
+  background: var(--color-accent-dark);
+}
+
+@media (max-width: 1080px) {
+  .lineAnim {
+    height: 1.296vw;
+  }
+}
+
+@media (max-width: 580px) {
+  .lineAnim {
+    height: 3.448vw;
+  }
+}
+
+/* BlockAnim (2x2 Quadrant Loader) */
+.blockAnimWrapper {
+  position: relative;
+  width: 1.75vw;
+  height: 1.75vw;
+}
+
+.blockAnimWrapper .blockAnim {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background: var(--color-ink);
+}
+
+.blockAnimWrapper.secondary .blockAnim,
+.setPrimaryBackground .blockAnimWrapper .blockAnim {
+  background: var(--color-accent-dark);
+}
+
+.blockAnimWrapper .blockAnim:nth-child(1) {
+  right: 50%;
+  bottom: 50%;
+}
+
+.blockAnimWrapper .blockAnim:nth-child(2) {
+  left: 50%;
+  bottom: 50%;
+}
+
+.blockAnimWrapper .blockAnim:nth-child(3) {
+  right: 50%;
+  top: 50%;
+}
+
+.blockAnimWrapper .blockAnim:nth-child(4) {
+  left: 50%;
+  top: 50%;
+}
+
+.blockAnimWrapper.style-1-anim .blockAnim:nth-child(1) {
+  animation: blockAnim-height 2s 0.6s infinite linear both;
+}
+.blockAnimWrapper.style-1-anim .blockAnim:nth-child(2) {
+  animation: blockAnim-width-opacity 2s 0s infinite linear both;
+}
+.blockAnimWrapper.style-1-anim .blockAnim:nth-child(3) {
+  display: none;
+}
+.blockAnimWrapper.style-1-anim .blockAnim:nth-child(4) {
+  animation: blockAnim-width-reverse 2s 0.3s infinite linear both;
+}
+
+.blockAnimWrapper.style-2-anim .blockAnim:nth-child(1),
+.blockAnimWrapper.style-2-anim .blockAnim:nth-child(4) {
+  display: none;
+}
+.blockAnimWrapper.style-2-anim .blockAnim:nth-child(2) {
+  animation: blockAnim-width 2s 0.3s infinite linear both;
+}
+.blockAnimWrapper.style-2-anim .blockAnim:nth-child(3) {
+  animation: blockAnim-height-opacity 2s 0s infinite linear both;
+}
+
+.blockAnimWrapper.style-3-anim .blockAnim:nth-child(1),
+.blockAnimWrapper.style-3-anim .blockAnim:nth-child(4) {
+  display: none;
+}
+.blockAnimWrapper.style-3-anim .blockAnim:nth-child(2) {
+  animation: blockAnim-width-reverse 2s 0.6s infinite linear both;
+}
+.blockAnimWrapper.style-3-anim .blockAnim:nth-child(3) {
+  animation: blockAnim-height-reverse-opacity 2s 0.3s infinite linear both;
+}
+
+.blockAnimWrapper.style-4-anim .blockAnim:nth-child(2) {
+  display: none;
+}
+.blockAnimWrapper.style-4-anim .blockAnim:nth-child(1) {
+  animation: blockAnim-width-reverse 2s 1.2s infinite linear both;
+}
+.blockAnimWrapper.style-4-anim .blockAnim:nth-child(3) {
+  animation: blockAnim-height-reverse-opacity 2s 0.6s infinite linear both;
+}
+.blockAnimWrapper.style-4-anim .blockAnim:nth-child(4) {
+  animation: blockAnim-height 2s 0.9s infinite linear both;
+}
+
+@media (max-width: 1080px) {
+  .blockAnimWrapper {
+    width: 2.593vw;
+    height: 2.593vw;
+  }
+}
+
+@media (max-width: 580px) {
+  .blockAnimWrapper {
+    width: 4.828vw;
+    height: 4.828vw;
+  }
+}
+
+/* Signature DrawSvg */
+.drawText,
+.drawTextContainer {
+  pointer-events: none;
+}
+
+.drawText svg,
+.drawTextContainer svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.drawText svg .draw,
+.drawTextContainer svg .draw {
+  fill: none;
+  stroke: var(--color-accent-light);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 20px;
+}
+
+.setPrimaryBackground .drawTextContainer svg .draw,
+header .hamburgerMenu .drawTextContainer svg .draw {
+  stroke: var(--color-accent-dark);
+}
+
+/* Barcode */
+.barCode {
+  display: block;
+}
+
+.barCode a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s ease-out;
+}
+
+.barCode a:hover {
+  opacity: 0.6;
+}
+
+.barCode a .marquee {
+  height: 4.3125vw;
+}
+
+.barCode svg {
+  display: inline-block;
+  height: 4.3125vw;
+  width: auto;
+  fill: var(--color-ink);
+}
+
+.setPrimaryBackground .barCode svg {
+  fill: var(--color-accent-dark);
+}
+
+.barCode .label {
+  display: block;
+  font-size: 0.6875vw;
+  line-height: 1.2;
+  margin-top: 0.4375vw;
+}
+
+@media (max-width: 1080px) {
+  .barCode a .marquee,
+  .barCode svg {
+    height: 6.389vw;
+  }
+
+  .barCode .label {
+    font-size: 1.019vw;
+    margin-top: 0.648vw;
+  }
+}
+
+@media (max-width: 580px) {
+  .barCode a .marquee {
+    height: 11.897vw;
+  }
+
+  .barCode a .marqueeScroll,
+  .barCode a .marquee {
+    transform: translateX(0) !important;
+  }
+
+  .barCode svg {
+    height: 11.897vw;
+  }
+
+  .barCode .label {
+    font-size: 1.897vw;
+    margin-top: 1.207vw;
+  }
+}
+
+/* TextLink */
+.textLink {
+  position: relative;
+  display: inline-block;
+  color: var(--color-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.textLink.secondary,
+.setPrimaryBackground .textLink {
+  color: var(--color-accent-dark);
+}
+
+.textLink:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.125vw;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s ease-out;
+}
+
+html:not(.touch) .textLink:hover:after {
+  width: 0;
+  left: auto;
+  right: 0;
+}
+
+@media (max-width: 1080px) {
+  .textLink:after {
+    bottom: 0.185vw;
+  }
+}
+
+@media (max-width: 580px) {
+  .textLink:after {
+    bottom: 0.345vw;
+  }
+}
+
+/* Clickable Google Maps Coordinates */
+.location a,
+.locationLink {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: opacity 0.3s ease-out;
+}
+
+.location > span,
+.location .innerLocation > span {
+  display: block;
+}
+
+html:not(.touch) .location a:hover,
+html:not(.touch) .locationLink:hover {
+  opacity: 0.6;
+}
+
+/* ActionButton (.button) */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625vw;
+  height: 3.125vw;
+  line-height: 1;
+  padding: 0 1.875vw;
+  border-radius: 3.125vw;
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  background: transparent;
+  font-family: var(--font-sans), "DM Sans", sans-serif;
+  font-weight: 500;
+  font-size: 0.875vw;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 1;
+  transition: color 0.35s ease-out, background-color 0.35s ease-out, border-color 0.35s ease-out;
+}
+
+.button:before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  bottom: 0;
+  top: auto;
+  width: 120%;
+  height: 0;
+  background: var(--color-ink);
+  z-index: -1;
+  transition: height 0.35s ease-out;
+}
+
+html:not(.touch) .button:hover {
+  color: var(--color-surface-light);
+}
+
+html:not(.touch) .button:hover:before {
+  height: 100%;
+}
+
+.button.primary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-surface-light);
+}
+
+.button.primary:before {
+  background: var(--color-canvas);
+}
+
+html:not(.touch) .button.primary:hover {
+  color: var(--color-ink);
+}
+
+.button.secondary {
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: var(--color-button-accent-ink);
+}
+
+.button.secondary:before {
+  display: none;
+}
+
+html:not(.touch) .button.secondary:hover {
+  background: var(--color-canvas);
+  border-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.button.small {
+  height: 2.125vw;
+  line-height: 1;
+  padding: 0 1.25vw;
+  border-radius: 2.125vw;
+}
+
+.button.full {
+  width: 100%;
+}
+
+.button.icon .icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+  width: 0.875vw;
+  height: 0.875vw;
+  transform-origin: center center;
+  animation: rotate 4s infinite linear;
+}
+
+.button.icon .icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.button.icon .innerIcon {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.button.icon .innerIcon:before,
+.button.icon .innerIcon:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-ink);
+  transition: background-color 0.35s ease-out;
+}
+
+.button.icon .innerIcon:before {
+  width: 100%;
+  height: 2px;
+}
+
+.button.icon .innerIcon:after {
+  width: 2px;
+  height: 100%;
+}
+
+html:not(.touch) .button.icon:hover .innerIcon:before,
+html:not(.touch) .button.icon:hover .innerIcon:after {
+  background: var(--color-surface-light);
+}
+
+.button.primary.icon .innerIcon:before,
+.button.primary.icon .innerIcon:after {
+  background: var(--color-surface-light);
+}
+
+html:not(.touch) .button.primary.icon:hover .innerIcon:before,
+html:not(.touch) .button.primary.icon:hover .innerIcon:after {
+  background: var(--color-ink);
+}
+
+.button.secondary.icon .innerIcon:before,
+.button.secondary.icon .innerIcon:after {
+  background: var(--color-button-accent-ink);
+}
+
+html:not(.touch) .button.secondary.icon:hover .innerIcon:before,
+html:not(.touch) .button.secondary.icon:hover .innerIcon:after {
+  background: var(--color-ink);
+}
+
+.button.wpcf7-submit {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-weight: 500;
+  font-size: 0.875vw;
+  min-width: 15vw;
+  border-radius: 1.5625vw !important;
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: var(--color-button-accent-ink);
+}
+
+html:not(.touch) .button.wpcf7-submit:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-surface-light);
+}
+
+@media (max-width: 1080px) {
+  .button {
+    height: 4.63vw;
+    line-height: 1;
+    padding: 0 2.778vw;
+    border-radius: 4.63vw;
+    font-size: 1.296vw;
+    gap: 0.926vw;
+  }
+
+  .button.small {
+    height: 3.14814815vw;
+    line-height: 1;
+    padding: 0 1.852vw;
+  }
+
+  .button.icon .icon {
+    width: 1.296vw;
+    height: 1.296vw;
+  }
+
+  .button.wpcf7-submit {
+    font-size: 1.296vw;
+    min-width: 22.221vw;
+    border-radius: 2.315vw !important;
+  }
+}
+
+@media (max-width: 580px) {
+  .button {
+    height: 8.621vw;
+    line-height: 1;
+    padding: 0 5.172vw;
+    border-radius: 8.621vw;
+    font-size: 3.448vw;
+    gap: 1.724vw;
+  }
+
+  .button.small {
+    height: 6.897vw;
+    line-height: 1;
+    padding: 0 3.448vw;
+  }
+
+  .button.icon .icon {
+    width: 2.414vw;
+    height: 2.414vw;
+  }
+
+  .button.wpcf7-submit {
+    font-size: 2.414vw;
+    min-width: 41.379vw;
+    border-radius: 4.31vw !important;
+  }
+}
+
+/* ToolTipIcon */
+.toolTipIcon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875vw;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.toolTipIcon.small {
+  font-size: 0.625vw;
+}
+
+.toolTipIcon .icon-quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+}
+
+.toolTipIcon .icon-quote svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.toolTipIcon .toolTipWrapper {
+  position: absolute;
+  left: 50%;
+  bottom: 1.875vw;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 16.875vw;
+  padding: 0.75vw 1vw;
+  border-radius: 0.3125vw;
+  background: var(--color-ink);
+  color: var(--color-surface-light);
+  box-shadow: var(--shadow-tooltip);
+  text-align: left;
+  text-transform: none;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.25s ease-out, bottom 0.25s ease-out;
+}
+
+.toolTipIcon.small .toolTipWrapper {
+  bottom: 1.25vw;
+}
+
+.toolTipIcon .toolTipWrapper:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.3125vw;
+  width: 0.625vw;
+  height: 0.625vw;
+  background: var(--color-ink);
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+.toolTipIcon .toolTipWrapper.light {
+  background: var(--color-surface-light);
+  color: var(--color-ink);
+}
+
+.toolTipIcon .toolTipWrapper.light:after {
+  background: var(--color-surface-light);
+}
+
+.toolTipIcon .toolTipWrapper .label {
+  display: block;
+  font-size: 0.6875vw;
+  line-height: 1.2;
+  opacity: 0.7;
+  margin-bottom: 0.1875vw;
+}
+
+.toolTipIcon .toolTipWrapper .info {
+  display: block;
+  font-size: 0.875vw;
+  line-height: 1.25;
+}
+
+html:not(.touch) .toolTipIcon:hover .toolTipWrapper,
+html:not(.touch) .client.hover:hover .toolTipIcon .toolTipWrapper,
+.toolTipIcon:focus-visible .toolTipWrapper,
+.toolTipIcon.open .toolTipWrapper,
+.toolTipIcon[data-open="true"] .toolTipWrapper {
+  opacity: 1;
+  bottom: 2.1875vw;
+}
+
+html:not(.touch) .toolTipIcon.small:hover .toolTipWrapper,
+html:not(.touch) .client.hover:hover .toolTipIcon.small .toolTipWrapper,
+.toolTipIcon.small:focus-visible .toolTipWrapper,
+.toolTipIcon.small.open .toolTipWrapper,
+.toolTipIcon.small[data-open="true"] .toolTipWrapper {
+  bottom: 1.5625vw;
+}
+
+@media (max-width: 1080px) {
+  .toolTipIcon {
+    font-size: 1.296vw;
+  }
+
+  .toolTipIcon.small {
+    font-size: 0.926vw;
+  }
+
+  .toolTipIcon .toolTipWrapper {
+    max-width: 25vw;
+    padding: 1.111vw 1.481vw;
+    border-radius: 0.463vw;
+    bottom: 2.778vw;
+  }
+
+  .toolTipIcon .toolTipWrapper:after {
+    width: 0.926vw;
+    height: 0.926vw;
+    bottom: -0.463vw;
+  }
+
+  .toolTipIcon .toolTipWrapper .label {
+    font-size: 1.019vw;
+  }
+
+  .toolTipIcon .toolTipWrapper .info {
+    font-size: 1.296vw;
+  }
+
+  html:not(.touch) .toolTipIcon:hover .toolTipWrapper,
+  html:not(.touch) .client.hover:hover .toolTipIcon .toolTipWrapper,
+  .toolTipIcon:focus-visible .toolTipWrapper,
+  .toolTipIcon.open .toolTipWrapper,
+  .toolTipIcon[data-open="true"] .toolTipWrapper {
+    bottom: 3.241vw;
+  }
+}
+
+@media (max-width: 580px) {
+  .toolTipIcon {
+    font-size: 2.414vw;
+  }
+
+  .toolTipIcon.small {
+    font-size: 1.37931034vw;
+  }
+
+  .toolTipIcon .toolTipWrapper {
+    max-width: 46vw;
+    padding: 2.069vw 2.759vw;
+    border-radius: 0.862vw;
+  }
+
+  .toolTipIcon .toolTipWrapper .label {
+    font-size: 1.897vw;
+  }
+
+  .toolTipIcon .toolTipWrapper .info {
+    font-size: 2.414vw;
+  }
+}
+
+/* PlusCross Helper */
+.plusCross {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+  width: 0.875vw;
+  height: 0.875vw;
+  vertical-align: middle;
+  transform-origin: center center;
+}
+
+.plusCross svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.plusCross.rotating {
+  animation: rotate 4s infinite linear;
+}
+
+@media (max-width: 1080px) {
+  .plusCross {
+    width: 1.296vw;
+    height: 1.296vw;
+  }
+}
+
+@media (max-width: 580px) {
+  .plusCross {
+    width: 2.414vw;
+    height: 2.414vw;
+  }
+}
+

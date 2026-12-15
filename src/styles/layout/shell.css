@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Shell, Background Stacking & WebGL Canvas Containers
+   ========================================================================== */
+
+#pageContainer {
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+  min-height: 100vh;
+  width: 100%;
+  height: auto;
+  background: transparent;
+}
+
+#pageContainer.transition-fade,
+main.transition-fade {
+  opacity: 1;
+  background: transparent;
+  transition: opacity 0.6s 0s ease-out;
+}
+
+.blocks {
+  position: relative;
+  background: transparent;
+}
+
+html .blocks section {
+  margin: 10vw 0;
+  background: transparent;
+}
+
+html .blocks section:first-child {
+  margin-top: 0;
+  padding-top: 5.625vw;
+}
+
+@media (max-width: 1080px) {
+  html .blocks section {
+    margin: 14.814vw 0;
+  }
+
+  html .blocks section:first-child {
+    margin-top: 0;
+    padding-top: 8.333vw;
+  }
+}
+
+@media (max-width: 580px) {
+  html .blocks section {
+    margin: 27.586vw 0;
+  }
+
+  html .blocks section:first-child {
+    margin-top: 0;
+    padding-top: 22.414vw;
+  }
+}
+
+.backgroundContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  z-index: 0;
+  background: var(--color-canvas);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.backgroundContainer * {
+  pointer-events: none !important;
+}
+
+.backgroundContainer .backgrounds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  z-index: 0;
+  opacity: 1;
+  transition: opacity 0.3s ease-out;
+}
+
+.backgroundContainer .backgrounds .primaryBackground {
+  position: absolute;
+  background: var(--color-ink);
+}
+
+.backgroundContainer .backgrounds .primaryBackground.full {
+  min-height: 100vh;
+}
+
+.backgroundContainer .backgroundCanvasWrapper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 2s 0.3s ease-out;
+}
+
+.backgroundContainer.inview .backgroundCanvasWrapper {
+  opacity: 0.03;
+}
+
+#backgroundCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 580px) {
+  #backgroundCanvas {
+    height: 100vh !important;
+    filter: contrast(1.8);
+  }
+}
+
+#error-canvas-clone-slot,
+.backgroundContainer .errorCanvasContainer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.backgroundContainer .pageCanvasWrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  opacity: 1;
+  overflow: hidden;
+}
+
+.backgroundContainer.inview .pageCanvasWrapper {
+  opacity: 1;
+}
+
+#pageCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin-top: -100px;
+  display: block;
+}
+
+.backgroundContainer .errorCanvasWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 55vw;
+  z-index: 4;
+  mix-blend-mode: normal;
+  transition: opacity 0.6s ease-out;
+}
+
+html.notFoundViewportLock .backgroundContainer .errorCanvasWrapper {
+  top: 0;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+}
+
+@media (max-width: 580px) {
+  .backgroundContainer .errorCanvasWrapper {
+    top: 25.862vw;
+    height: 64.0625vw;
+  }
+
+  html.notFoundViewportLock .backgroundContainer .errorCanvasWrapper {
+    top: 10dvh;
+    height: 66dvh;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  }
+}
+
+.errorCanvasWrapper .innerCanvasFixed,
+.errorCanvasWrapper .fixedCanvasWrapper,
+#errorCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.loadCanvasWrapper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 14;
+  pointer-events: none;
+  opacity: 0;
+  transition: none;
+}
+
+.loadCanvasWrapper.loaded {
+  opacity: 1;
+}
+
+#loadCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.canvasContainer {
+  position: relative;
+}
+
+.innerCanvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.homeHeaderBlock .innerCanvas,
+.workBlock .innerCanvas,
+.workFeaturedBlock .innerCanvas,
+.aboutBlock .innerCanvas,
+.contactBlock .innerCanvas,
+footer .innerCanvas {
+  background: var(--color-placeholder);
+  transition: background 0.9s 0.3s ease-out;
+}
+
+.innerCanvas.hide {
+  background: transparent !important;
+}
+
+.innerCanvasFallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+html.no-webgl .innerCanvasFallback,
+.innerCanvas.fallback-only:not(.webgl-active) .innerCanvasFallback {
+  opacity: 1;
+}
+
+.innerCanvas.webgl-active .innerCanvasFallback {
+  opacity: 0;
+  transition: none;
+}
+
+.innerCanvas video {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+

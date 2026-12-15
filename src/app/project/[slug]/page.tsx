@@ -1,12 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  PROJECTS,
-  getProjectBySlug,
-  getNextProject,
-} from "@/data/portfolio";
-import { ProjectDetailBlocks } from "@/components/sections/ProjectDetailBlocks";
+import { PROJECTS } from "@/data";
+import { getProjectBySlug, getNextProject } from "@/lib/projects";
+import { ProjectDetailBlocks } from "@/features/work";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
